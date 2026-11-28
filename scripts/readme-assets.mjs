@@ -152,7 +152,7 @@ for (const [name, w, h, make] of jobs) for (const theme of ['light', 'dark']) {
     '--force-device-scale-factor=2', '--default-background-color=00000000', `--window-size=${w},${h}`,
     '--virtual-time-budget=8000', `--screenshot=${png}`, pathToFileURL(html).href], { stdio: 'ignore' })
   const dest = join(OUT, `${name}-${theme}.png`)
-  if (sharp) await sharp(png).png({ compressionLevel: 9, palette: true, quality: 95, effort: 10 }).toFile(dest)
+  if (sharp) await sharp(png).png({ compressionLevel: 9, palette: true, colours: 256, quality: 100, dither: 0, effort: 10 }) // dithering left banded shapes in the flat dark backgrounds.toFile(dest)
   else writeFileSync(dest, readFileSync(png))
   console.log(`.github/assets/${name}-${theme}.png`)
 }
