@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body>
+<title>DekPort Icons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playpen+Sans:wght@400;500&display=swap">
+<style>
+/* DekPort's site language: warm canvas, white sheets (r32), pills for anything
+   you can press, quiet 500-weight type, one near-black. The page is light unless
+   its own switch says dark (html[data-page-theme="dark"]). */
+:root {
+  --canvas: #f5f5f3; --sheet: #ffffff; --shell: #f5f6f7; --ink: #2b313b; --strong: #131922;
+  --muted: #50555e; --line: #e4e8ef; --chip: #eff2f7; --chip-hover: #e6eaf1; --blue: #0066cc; --blue-tint: #e8f1fc;
+  --navy: #0b2a55; --sun: #ffba55; --ok: #15803d; --warn: #b45309; --focus: #0569ff;
+  --glass: rgb(255 255 255 / .72); --note: #ffe299; --note-ink: #3b2f12;
+  --deep: #131922; --deep-2: #1c2430; --on-deep: #ffffff; --on-deep-2: rgb(255 255 255 / .8);
+  --shadow: 0 2px 4px rgb(0 0 0 / .05), 0 4px 12px rgb(0 0 0 / .10);
+  --icon: var(--strong); --dki-duo: currentColor; --dki-duo-opacity: .2;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --font-ui: "Google Sans", "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-hand: "Playpen Sans", "IBM Plex Sans Thai", cursive;
+  color-scheme: light;
+}
+:root[data-page-theme="dark"] {
+  --canvas: #0d1118; --sheet: #151b26; --shell: #111722; --ink: #d5dae2; --strong: #f2f4f7;
+  --muted: #a3acba; --line: #263142; --chip: #1c2433; --chip-hover: #243044; --blue: #6aa5ff; --blue-tint: #16243b;
+  --navy: #c9dcff; --sun: #f5b93a; --ok: #4ade80; --warn: #fbbf24; --focus: #6aa5ff;
+  --glass: rgb(21 27 38 / .72); --note: #4a3d1c; --note-ink: #ffe7a8;
+  --deep: #090c12; --deep-2: #141b26;
+  --shadow: 0 2px 4px rgb(0 0 0 / .3), 0 4px 12px rgb(0 0 0 / .45);
+  --dki-outline: #e9eefb; --dki-ice: #263650; --dki-ice2: #1d2a40;
+  color-scheme: dark;
+}
+.on-light { --dki-outline: #0a1a4f; --dki-ice: #e7f3fb; --dki-ice2: #c8dcee; background: #ffffff; color: #131922 }
+.on-dark, .deep { --dki-outline: #e9eefb; --dki-ice: #263650; --dki-ice2: #1d2a40 }
+.on-dark { background: #1c2430; color: #f2f4f7 }
+
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+html { scroll-behavior: smooth }
+body { background: var(--canvas); color: var(--ink); font: 16px/1.5 var(--font-ui); -webkit-font-smoothing: antialiased; overflow-x: clip }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 50; background: var(--canvas) }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+h1, h2, h3 { color: var(--strong); margin: 0; text-wrap: balance; font-weight: 500 }
+h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.15; letter-spacing: -.02em }
+h3 { font-size: 1.0625rem; line-height: 1.35 }
+p { margin: 0; text-wrap: pretty }
+a { color: inherit }
+code, pre, .mono { font-family: var(--font-code) }
+button { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px }
+.sheet { background: var(--sheet); border-radius: 32px; padding: clamp(24px, 4vw, 56px) clamp(20px, 4vw, 56px); position: relative }
+.kicker { font: 400 .75rem/1rem var(--font-code); text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+.lede { color: var(--muted); max-width: 60ch }
+.lede b { color: var(--strong); font-weight: 500 }
+.head { display: grid; gap: 12px; max-width: 760px }
+
+/* pills */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; white-space: nowrap; text-decoration: none; font-weight: 500; font-size: 1rem; background: var(--strong); color: var(--sheet); transition: transform .125s var(--ease), background-color .125s }
+.btn:active { transform: scale(.98) }
+.btn svg { width: 18px; height: 18px; flex: none }
+.btn.sm { height: 40px; padding: 0 16px; font-size: .875rem }
+.btn.chip { background: var(--chip); color: var(--strong) }
+
+/* ring CTA: a dark pill whose rim is a slow orbit of the logo colours */
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg }
+.cta { position: relative; display: inline-flex; padding: 2px; border-radius: 999px; text-decoration: none; background: conic-gradient(from var(--spin), #60b6ff, #ffba55, #f47820, #ff7d96, #ab92ff, #60b6ff); transition: transform .6s cubic-bezier(.44, 0, .56, 1) }
+.cta:hover { transform: scale(1.04) }
+.cta span { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; background: var(--strong); color: var(--sheet); font-weight: 500 }
+.cta svg { width: 18px; height: 18px }
+
+.install { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 8px 0 20px; border-radius: 999px; background: var(--chip); font: 500 .9375rem var(--font-code); color: var(--strong); border: 0; cursor: pointer }
+.install:hover { background: var(--chip-hover) }
+.install i { font-style: normal; color: var(--muted) }
+.install .cp { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--sheet); color: var(--strong) }
+.install .cp svg { width: 16px; height: 16px }
+.install-msg { font-size: .8125rem; color: var(--ok); min-height: 1.2em }
+
+/* glass nav pill */
+.nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); z-index: 40; width: min(984px, 100%); margin: 0 auto -80px; height: 64px; border-radius: 32px; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 0 0 1px var(--line); display: flex; align-items: center; gap: 4px; padding: 8px 8px 8px 16px; transition: transform .32s var(--ease), opacity .28s var(--ease) }
+.nav.hide { transform: translateY(calc(-100% - 24px)); opacity: 0; pointer-events: none }
+.nav .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--strong); text-decoration: none; margin-right: 8px; white-space: nowrap }
+.nav .links { display: flex; gap: 2px }
+.nav .links a { height: 40px; padding: 0 14px; border-radius: 999px; display: inline-flex; align-items: center; text-decoration: none; font-size: .9375rem; color: var(--ink) }
+.nav .links a:hover { background: var(--chip) }
+.nav .sp { flex: 1 }
+.nav .acts { display: flex; gap: 6px; align-items: center }
+.round { width: 44px; height: 44px; border-radius: 999px; border: 0; background: var(--chip); color: var(--strong); display: inline-grid; place-items: center; cursor: pointer; text-decoration: none }
+.round:hover { background: var(--chip-hover) }
+.round svg { width: 18px; height: 18px }
+
+/* hero */
+.hero { min-height: min(780px, 94svh); display: grid; place-items: center; overflow: clip; padding-top: 120px }
+.hero-copy { position: relative; z-index: 2; display: grid; justify-items: center; gap: 22px; text-align: center; max-width: 660px }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1.06; letter-spacing: -.03em; display: grid; justify-items: center }
+.hero h1 > span { white-space: nowrap }
+.hero h1 .mark { position: relative; display: inline-block }
+.hero h1 .mark svg { position: absolute; left: -2%; width: 104%; bottom: -.16em; height: .32em; overflow: visible }
+.hero h1 .mark path { stroke: var(--sun); stroke-width: 7; fill: none; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1s var(--ease) .6s forwards }
+@keyframes draw { to { stroke-dashoffset: 0 } }
+.hero .lede { max-width: 52ch; font-size: 1.0625rem }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: .875rem; color: var(--muted) }
+.facts b { color: var(--strong); font-weight: 500 }
+.orbit { position: absolute; inset: 0; z-index: 1; pointer-events: none }
+.orb { position: absolute; width: clamp(64px, 6.4vw, 88px); aspect-ratio: 1; border-radius: 22px; background: var(--sheet); box-shadow: 0 0 0 1px var(--line), var(--shadow); display: grid; place-items: center; transform: translate(-50%, -50%) rotate(var(--r)); animation: orb-in 1.1s var(--ease) var(--d) both }
+.orb b { display: grid; place-items: center; width: 54%; animation: bob 5s ease-in-out calc(var(--d) * 3) infinite }
+.orb svg { width: 100%; height: auto }
+@keyframes orb-in { from { opacity: 0; filter: blur(14px); transform: translate(-50%, -30%) rotate(0deg) scale(.6) } }
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.strip { display: none; gap: 10px; justify-content: center; flex-wrap: wrap }
+.strip span { width: 56px; height: 56px; border-radius: 18px; background: var(--shell); display: grid; place-items: center }
+.strip svg { width: 30px; height: 30px }
+
+/* hand-made accents */
+.note { position: absolute; z-index: 3; width: 172px; padding: 14px 14px 16px; background: var(--note); color: var(--note-ink); font: 400 .9375rem/1.35 var(--font-hand); border-radius: 4px 4px 14px 4px; box-shadow: 0 8px 18px -10px rgb(0 0 0 / .35); transform: rotate(var(--r, -3deg)) }
+.note svg { display: block; margin-top: 6px; width: 46px; height: 24px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+
+/* device shell */
+.shell { background: var(--shell); border-radius: 28px; padding: 8px }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px }
+.stack > *, .wrap > * { min-width: 0 }
+
+/* styles */
+.styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.style { background: var(--sheet); border-radius: 22px; padding: 22px; display: grid; gap: 14px; align-content: start; min-width: 0 }
+.style .row { display: flex; gap: 14px; flex-wrap: wrap; color: var(--strong) }
+.style .row svg { width: 36px; height: 36px }
+.style p { font-size: .9375rem; color: var(--muted) }
+.style h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 1.25rem }
+.style h3 code { font-size: .75rem; color: var(--muted); font-weight: 400; background: var(--chip); padding: 3px 8px; border-radius: 999px }
+.style.brand .row { --dki-duo: var(--sun); --dki-duo-opacity: 1; color: var(--navy) }
+
+/* deep sheet: white and dark */
+.deep { background: var(--deep); color: var(--on-deep) }
+.deep h2 { color: #fff }
+.deep .lede, .deep .kicker { color: var(--on-deep-2) }
+.themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.tpanel { border-radius: 24px; padding: 22px; display: grid; gap: 16px }
+.tpanel .lbl { font: 400 .75rem var(--font-code); text-transform: uppercase; letter-spacing: .04em; opacity: .75 }
+.tpanel .row { display: flex; flex-wrap: wrap; gap: 12px }
+.tpanel .row svg { width: 32px; height: 32px }
+.tpanel .ui { display: flex; flex-wrap: wrap; gap: 8px }
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; font-size: .8125rem; font-weight: 500 }
+.on-light .tag { background: #eff2f7 } .on-dark .tag { background: #273242 }
+.tag svg { width: 18px; height: 18px }
+
+/* site demos */
+.demos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.demo { background: var(--sheet); border-radius: 22px; padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0 }
+.demo.wide { grid-column: 1 / -1 }
+.demo .cap { font: 400 .75rem var(--font-code); text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px }
+.tile { border-radius: 20px; padding: 16px 6px 12px; display: grid; justify-items: center; gap: 8px; background: var(--shell); text-align: center; min-width: 0 }
+.tile b { color: var(--strong); font-size: .8125rem; font-weight: 500 }
+.tile svg { width: 46px; height: 46px }
+.cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px }
+.pill { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; color: #fff; font-weight: 500; font-size: .875rem; white-space: nowrap }
+.pill svg { width: 16px; height: 16px }
+.g1 { background: linear-gradient(90deg, #facc15, #f97316) } .g2 { background: linear-gradient(90deg, #60a5fa, #2563eb) }
+.g3 { background: linear-gradient(90deg, #4ade80, #10b981) } .g4 { background: linear-gradient(90deg, #f87171, #ec4899) }
+.g5 { background: linear-gradient(90deg, #c084fc, #6366f1) } .g6 { background: linear-gradient(90deg, #f472b6, #f43f5e) }
+.g7 { background: linear-gradient(90deg, #22d3ee, #14b8a6) } .g8 { background: linear-gradient(90deg, #a78bfa, #a855f7) }
+.g9 { background: linear-gradient(90deg, #38bdf8, #6366f1) } .g10 { background: linear-gradient(90deg, #e879f9, #7c3aed) }
+.navbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--shell); border-radius: 999px; padding: 6px }
+.navbar .logo { display: inline-flex; align-items: center; gap: 8px; padding: 0 10px; font-weight: 600; color: var(--strong) }
+.navlink { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; font-size: .875rem; color: var(--ink) }
+.navlink.on { background: var(--sheet); color: var(--strong); font-weight: 500 }
+.navlink svg, .iconbtn svg { width: 18px; height: 18px }
+.navsp { flex: 1 }
+.iconbtn { width: 36px; height: 36px; border-radius: 999px; display: inline-grid; place-items: center; color: var(--ink) }
+.kbd { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 8px 0 12px; border-radius: 999px; background: var(--sheet); color: var(--muted); font-size: .8125rem }
+.kbd kbd { font: 500 .6875rem var(--font-code); border: 1px solid var(--line); border-radius: 6px; padding: 1px 5px; color: var(--muted) }
+.kbd svg { width: 16px; height: 16px }
+.card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start }
+.poster { aspect-ratio: 3 / 4; max-width: 100%; border-radius: 16px; background: var(--blue-tint); display: grid; place-items: center }
+.poster svg { width: 58px; height: 58px }
+.meta { display: grid; gap: 6px; font-size: .875rem; color: var(--muted); margin-top: 8px }
+.meta span { display: flex; align-items: center; gap: 8px }
+.meta svg { width: 18px; height: 18px; flex: none }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--ink) }
+.chip svg { width: 14px; height: 14px }
+.chip.ok { color: var(--ok) } .chip.warn { color: var(--warn) }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px }
+.notes { display: grid; gap: 8px }
+.notice { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; font-size: .875rem; background: var(--shell) }
+.notice svg { width: 22px; height: 22px; flex: none }
+
+/* gallery */
+.index { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.25; letter-spacing: -.02em; font-weight: 500 }
+.index button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--strong); text-align: left; font-weight: 500 }
+.index button sup { font: 400 .75rem var(--font-code); color: var(--muted); margin-left: 3px; letter-spacing: 0 }
+.index button:hover { color: var(--blue) }
+.index button[disabled] { color: var(--muted); opacity: .45; cursor: default }
+.bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 88px); z-index: 30; background: var(--glass); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 999px; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; box-shadow: 0 0 0 1px var(--line) }
+.search { flex: 1 1 220px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--chip); min-width: 0; color: var(--muted) }
+.search svg { width: 18px; height: 18px; flex: none }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: .9375rem; color: var(--strong); outline: none }
+.seg { display: inline-flex; background: var(--chip); border-radius: 999px; padding: 3px }
+.seg button { border: 0; background: transparent; height: 38px; padding: 0 14px; border-radius: 999px; font-size: .875rem; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; gap: 6px }
+.seg button[aria-pressed="true"] { background: var(--sheet); color: var(--strong); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / .12) }
+.seg .lbl { font: 400 .6875rem var(--font-code); text-transform: uppercase; color: var(--muted); padding: 0 6px 0 10px; align-self: center }
+.swatch { width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--sheet); box-shadow: 0 0 0 1px var(--line) }
+.count { font-size: .8125rem; color: var(--muted); padding: 0 10px; font-variant-numeric: tabular-nums }
+.browse { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start }
+.gallery { display: grid; gap: 30px }
+.group { display: grid; gap: 12px; scroll-margin-top: 170px }
+.group h3 { display: flex; align-items: baseline; gap: 8px; font-size: 1.25rem }
+.group h3 small { font: 400 .75rem var(--font-code); color: var(--muted) }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px }
+.ic { border: 0; background: var(--shell); border-radius: 20px; padding: 18px 6px 12px; display: grid; justify-items: center; gap: 10px; cursor: pointer; color: var(--icon); min-width: 0; transition: background-color .2s, box-shadow .2s, transform .2s var(--ease) }
+.ic:hover { background: var(--sheet); box-shadow: 0 0 0 1px var(--line), var(--shadow); transform: translateY(-2px) }
+.ic[aria-pressed="true"] { background: var(--blue-tint); box-shadow: inset 0 0 0 2px var(--blue) }
+.ic span { font: 400 .6875rem/1.3 var(--font-code); color: var(--muted); max-width: 100%; overflow-wrap: anywhere; text-align: center }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted); background: var(--shell); border-radius: 22px }
+.detail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 160px); display: grid; gap: 16px; padding: 10px 10px 18px; border-radius: 28px; background: var(--shell) }
+.detail > :not(.big) { margin-inline: 10px }
+.big { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px }
+.big figure { margin: 0; background: var(--sheet); border-radius: 20px; display: grid; place-items: center; color: var(--icon); position: relative; min-height: 0 }
+.big figure:first-child { grid-row: 1 / 3; aspect-ratio: 1; max-width: 100% }
+.big figure svg { width: 56%; height: auto }
+.big figure:not(:first-child) svg { width: 44% }
+.big figure.bd { --dki-duo: var(--sun); --dki-duo-opacity: 1; color: var(--navy) }
+.big figcaption { position: absolute; left: 12px; top: 9px; font: 400 .625rem var(--font-code); color: var(--muted); text-transform: uppercase; letter-spacing: .04em }
+.dname { font: 500 1.375rem var(--font-code); color: var(--strong); overflow-wrap: anywhere }
+.kv { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 10px; font-size: .8125rem; margin: 0 }
+.kv dt { color: var(--muted) } .kv dd { margin: 0; color: var(--ink); overflow-wrap: anywhere }
+.kv code { font-size: .75rem; background: var(--sheet); padding: 1px 6px; border-radius: 6px }
+.kv .dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; margin-right: 4px; vertical-align: -1px; box-shadow: 0 0 0 1px rgb(0 0 0 / .15) }
+.copyrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+.copyrow button { height: 40px; border-radius: 999px; border: 0; background: var(--sheet); font-size: .8125rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--strong) }
+.copyrow button svg { width: 15px; height: 15px }
+.copyrow button:hover { box-shadow: inset 0 0 0 1px var(--blue); color: var(--blue) }
+pre { margin: 0; background: var(--chip); border-radius: 16px; padding: 14px 16px; font-size: .75rem; line-height: 1.65; overflow-x: auto; color: var(--ink) }
+.detail pre { background: var(--sheet) }
+.toast { font-size: .8125rem; color: var(--ok); min-height: 1.2em }
+
+/* rules + palette */
+.rules { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 36px; align-items: start }
+.keyline { background: var(--shell); border-radius: 24px; padding: 16px; color: var(--strong) }
+.keyline svg { width: 100%; height: auto; display: block }
+.rulelist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; margin: 0; padding: 0; list-style: none; counter-reset: r }
+.rulelist li { display: grid; gap: 4px; font-size: .9375rem; color: var(--muted); counter-increment: r }
+.rulelist li::before { content: "0" counter(r); font: 400 .75rem var(--font-code); color: var(--muted) }
+.rulelist b { color: var(--strong); font-weight: 500; font-size: 1.0625rem }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px }
+.sw { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0 10px; align-items: center; padding: 8px; border-radius: 18px; background: var(--shell) }
+.sw i { grid-row: 1 / 3; width: 38px; height: 38px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1) }
+.sw b { font: 500 .75rem var(--font-code); color: var(--strong) }
+.sw span { font-size: .75rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* use */
+.usage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.usage > div { background: var(--sheet); border-radius: 22px; padding: 20px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.usage p { font-size: .9375rem; color: var(--muted) }
+
+/* footer */
+.foot { display: grid; gap: 22px; justify-items: center; text-align: center; padding-block: clamp(48px, 8vw, 96px) }
+.foot > svg { width: 64px; height: 64px }
+.foot h2 { font-size: clamp(2rem, 5vw, 3.5rem) }
+.foot .install { background: var(--deep-2); color: #fff }
+.foot .install:hover { background: #222c3a }
+.foot .install i { color: rgb(255 255 255 / .6) }
+.foot .install .cp { background: #fff; color: #131922 }
+.foot .install-msg { color: #4ade80; margin-top: -12px }
+.foot .links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+.foot .btn.ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22) }
+.foot .btn.ghost:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5) }
+.foot .btn.light { background: #eff2f7; color: #131922 }
+.foot small { color: var(--on-deep-2); font-size: .8125rem }
+
+/* reveal */
+.reveal { opacity: 0; filter: blur(12px); transform: translateY(16px); transition: opacity .7s var(--ease), filter .7s var(--ease), transform .7s var(--ease) }
+.reveal.in { opacity: 1; filter: none; transform: none }
+
+@media (max-width: 1000px) {
+  .browse { grid-template-columns: 1fr }
+  .detail { position: static; order: -1 }
+  .rules { grid-template-columns: 1fr }
+  .styles { grid-template-columns: 1fr }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .orbit, .note.hero-note { display: none }
+  .strip { display: flex }
+  .hero { min-height: 0; padding-block: 112px 48px }
+}
+@media (max-width: 860px) {
+  .bar { position: static; border-radius: 26px }
+  .group { scroll-margin-top: 90px }
+  .nav .links { display: none }
+}
+@media (max-width: 720px) {
+  .demos, .usage, .rulelist, .themes { grid-template-columns: 1fr }
+  .card { grid-template-columns: 84px minmax(0, 1fr) }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)) }
+  .note { position: static; transform: none; width: auto; margin-bottom: 4px }
+  .nav { height: 56px; padding: 6px 6px 6px 12px; margin-bottom: -72px }
+  .round { width: 40px; height: 40px }
+  .nav .btn.sm { padding: 0 12px }
+  .install { font-size: .8125rem; height: 48px; padding-left: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .reveal { opacity: 1; filter: none; transform: none; transition: none }
+  .orb, .orb b, .hero h1 .mark path { animation: none }
+  .hero h1 .mark path { stroke-dashoffset: 0 }
+  .cta, .ic, .nav { transition: none }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta { animation: spin 6s linear infinite }
+  @keyframes spin { to { --spin: 360deg } }
+}
+</style>
+
+<div class="wrap">
+  <nav class="nav" id="nav" aria-label="Page">
+    <a class="brand" href="#top"><span data-icon="dekport" data-variant="color" data-size="30"></span><span>DekPort Icons</span></a>
+    <div class="links"><a href="#styles">Styles</a><a href="#icons">Icons</a><a href="#rules">Rules</a><a href="#use">Use</a></div>
+    <span class="sp"></span>
+    <div class="acts">
+      <button type="button" class="round" id="themeBtn" aria-label="Switch to dark theme"></button>
+      <a class="round" href="https://github.com/Dekport/dekport-icons" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <a class="btn sm" href="https://www.npmjs.com/package/@dekport/icons" target="_blank" rel="noopener">npm</a>
+    </div>
+  </nav>
+
+  <main class="stack" id="top">
+  <header class="sheet hero">
+    <div class="orbit" aria-hidden="true"><span class="orb" style="left:7%;top:16%;--r:-6deg;--d:40ms"><b><span data-icon="trophy" data-variant="color"></span></b></span><span class="orb" style="left:15%;top:42%;--r:4deg;--d:120ms"><b><span data-icon="camp" data-variant="color"></span></b></span><span class="orb" style="left:5%;top:60%;--r:-3deg;--d:200ms"><b><span data-icon="volunteer" data-variant="color"></span></b></span><span class="orb" style="left:25%;top:88%;--r:7deg;--d:280ms"><b><span data-icon="lightbulb" data-variant="color"></span></b></span><span class="orb" style="left:21%;top:14%;--r:5deg;--d:80ms"><b><span data-icon="graduation-cap" data-variant="color"></span></b></span><span class="orb" style="left:80%;top:12%;--r:6deg;--d:60ms"><b><span data-icon="map-pin" data-variant="color"></span></b></span><span class="orb" style="left:92%;top:42%;--r:-5deg;--d:160ms"><b><span data-icon="deadline" data-variant="color"></span></b></span><span class="orb" style="left:83%;top:52%;--r:-7deg;--d:240ms"><b><span data-icon="rocket" data-variant="color"></span></b></span><span class="orb" style="left:94%;top:74%;--r:4deg;--d:100ms"><b><span data-icon="heart" data-variant="color"></span></b></span><span class="orb" style="left:79%;top:84%;--r:-4deg;--d:320ms"><b><span data-icon="school" data-variant="color"></span></b></span><span class="orb" style="left:93%;top:18%;--r:3deg;--d:180ms"><b><span data-icon="sparkles" data-variant="color"></span></b></span><span class="orb" style="left:74%;top:30%;--r:-4deg;--d:260ms"><b><span data-icon="bell" data-variant="color"></span></b></span></div>
+    <div class="note hero-note" style="left:3%;top:73%;--r:-4deg" aria-hidden="true">Colours sampled from our own logo<svg viewBox="0 0 46 24"><path d="M4 20c12 2 26-2 36-14"/><path d="M33 5l7 1 0 7"/></svg></div>
+    <div class="hero-copy">
+      <span class="kicker">@dekport/icons · v0.1.0 · MIT</span>
+      <h1><span>Icons drawn</span><span>for <span class="mark">DekPort<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13C48 5 120 3 196 10"/></svg></span></span></h1>
+      <p class="lede">229 icons on a 24px grid, in three styles from one drawing. The <b>color</b> style wears the logo: navy outline, sun-yellow folder, sky-blue papers, orange sparkle.</p>
+      <div class="ctas">
+        <a class="cta" href="#icons"><span>Browse 229 icons<span data-icon="arrow-down" data-variant="line"></span></span></a>
+        <button type="button" class="install" data-install><i>$</i>npm i @dekport/icons<span class="cp"><span data-icon="copy" data-variant="line"></span></span></button>
+      </div>
+      <div class="install-msg" role="status"></div>
+      <div class="strip" aria-hidden="true"><span><span data-icon="trophy" data-variant="color"></span></span><span><span data-icon="camp" data-variant="color"></span></span><span><span data-icon="volunteer" data-variant="color"></span></span><span><span data-icon="map-pin" data-variant="color"></span></span><span><span data-icon="deadline" data-variant="color"></span></span><span><span data-icon="rocket" data-variant="color"></span></span></div>
+      <div class="facts"><span><b>229</b> icons</span><span><b>3</b> styles</span><span><b>17</b> colour variables</span><span><b>228 / 228</b> lucide icons the site uses</span></div>
+    </div>
+  </header>
+
+  <section class="sheet reveal" id="styles" aria-labelledby="styles-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">Three styles, one drawing</span><h2 id="styles-h">Pick the style by how loud the spot is</h2></div>
+      <div class="shell"><div class="styles">
+        <div class="style"><h3>Color <code>variant="color"</code></h3><div class="row"><span data-icon="trophy" data-variant="color"></span><span data-icon="camp" data-variant="color"></span><span data-icon="volunteer" data-variant="color"></span><span data-icon="map-pin" data-variant="color"></span><span data-icon="bell" data-variant="color"></span></div><p>Category tiles, empty states, onboarding, posters. Anything that should feel like DekPort at a glance. Works from 20px up.</p></div>
+        <div class="style brand"><h3>Duo <code>variant="duo"</code></h3><div class="row"><span data-icon="trophy" data-variant="duo"></span><span data-icon="camp" data-variant="duo"></span><span data-icon="volunteer" data-variant="duo"></span><span data-icon="map-pin" data-variant="duo"></span><span data-icon="bell" data-variant="duo"></span></div><p>One colour plus one fill. For coloured backgrounds, or a page that already has a lot going on.</p></div>
+        <div class="style"><h3>Line <code>default</code></h3><div class="row"><span data-icon="trophy" data-variant="line"></span><span data-icon="camp" data-variant="line"></span><span data-icon="volunteer" data-variant="line"></span><span data-icon="map-pin" data-variant="line"></span><span data-icon="bell" data-variant="line"></span></div><p>Buttons, menus, form fields, meta rows. Follows the text colour, the way lucide does today.</p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sheet deep reveal" aria-labelledby="theme-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">White and dark</span><h2 id="theme-h">Same icons on both themes</h2><p class="lede">On a dark page the color style flips two variables: the outline turns light and the paper goes deep blue. The rest stays the logo's colours.</p></div>
+      <div class="themes">
+        <div class="tpanel on-light"><span class="lbl">White theme</span>
+          <div class="row"><span data-icon="check-circle" data-variant="color"></span><span data-icon="alert-triangle" data-variant="color"></span><span data-icon="calendar" data-variant="color"></span><span data-icon="bell" data-variant="color"></span><span data-icon="map-pin" data-variant="color"></span><span data-icon="folder" data-variant="color"></span><span data-icon="search" data-variant="color"></span><span data-icon="message-circle" data-variant="color"></span><span data-icon="user" data-variant="color"></span><span data-icon="star" data-variant="color"></span></div>
+          <div class="ui"><span class="tag"><span data-icon="calendar" data-variant="line"></span>12 ธ.ค.</span><span class="tag"><span data-icon="map-pin" data-variant="line"></span>กรุงเทพฯ</span><span class="tag"><span data-icon="badge-check" data-variant="color"></span>ผู้จัดยืนยัน</span></div></div><div class="tpanel on-dark"><span class="lbl">Dark theme</span>
+          <div class="row"><span data-icon="check-circle" data-variant="color"></span><span data-icon="alert-triangle" data-variant="color"></span><span data-icon="calendar" data-variant="color"></span><span data-icon="bell" data-variant="color"></span><span data-icon="map-pin" data-variant="color"></span><span data-icon="folder" data-variant="color"></span><span data-icon="search" data-variant="color"></span><span data-icon="message-circle" data-variant="color"></span><span data-icon="user" data-variant="color"></span><span data-icon="star" data-variant="color"></span></div>
+          <div class="ui"><span class="tag"><span data-icon="calendar" data-variant="line"></span>12 ธ.ค.</span><span class="tag"><span data-icon="map-pin" data-variant="line"></span>กรุงเทพฯ</span><span class="tag"><span data-icon="badge-check" data-variant="color"></span>ผู้จัดยืนยัน</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet reveal" aria-labelledby="site-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">On the site</span><h2 id="site-h">How they sit in DekPort's UI</h2><p class="lede">Components from dekport.com rebuilt with the new set. The card text is sample copy.</p></div>
+      <div class="shell"><div class="demos">
+        <div class="demo wide"><span class="cap">Category tiles · color</span>
+          <div class="tiles"><div class="tile"><span data-icon="trophy" data-variant="color"></span><b>งานแข่ง</b></div><div class="tile"><span data-icon="camp" data-variant="color"></span><b>ค่าย</b></div><div class="tile"><span data-icon="activity" data-variant="color"></span><b>กิจกรรม</b></div><div class="tile"><span data-icon="sport" data-variant="color"></span><b>กีฬา</b></div><div class="tile"><span data-icon="briefcase" data-variant="color"></span><b>ฝึกงาน</b></div><div class="tile"><span data-icon="volunteer" data-variant="color"></span><b>จิตอาสา</b></div><div class="tile"><span data-icon="workshop" data-variant="color"></span><b>เวิร์คช็อป</b></div><div class="tile"><span data-icon="university" data-variant="color"></span><b>มหาวิทยาลัย</b></div></div>
+        </div>
+        <div class="demo wide"><span class="cap">Category bar · original gradients, white line icons</span>
+          <div class="cats">
+            <span class="pill g1"><span data-icon="trophy" data-variant="line"></span>งานแข่ง</span><span class="pill g2"><span data-icon="camp" data-variant="line"></span>ค่าย</span><span class="pill g3"><span data-icon="activity" data-variant="line"></span>กิจกรรม</span><span class="pill g4"><span data-icon="sport" data-variant="line"></span>กีฬา</span><span class="pill g5"><span data-icon="briefcase" data-variant="line"></span>ฝึกงาน</span><span class="pill g6"><span data-icon="volunteer" data-variant="line"></span>จิตอาสา</span><span class="pill g7"><span data-icon="workshop" data-variant="line"></span>เวิร์คช็อป</span><span class="pill g8"><span data-icon="calendar-days" data-variant="line"></span>ปฏิทิน</span><span class="pill g9"><span data-icon="university" data-variant="line"></span>มหาวิทยาลัย</span><span class="pill g10"><span data-icon="news" data-variant="line"></span>บทความ</span>
+          </div>
+        </div>
+        <div class="demo wide"><span class="cap">Navigation · line icons, color logo</span>
+          <div class="navbar">
+            <span class="logo"><span data-icon="dekport" data-variant="color" data-size="28"></span>DekPort</span>
+            <span class="navlink on"><span data-icon="home" data-variant="line"></span>หน้าแรก</span>
+            <span class="navlink"><span data-icon="compass" data-variant="line"></span>กิจกรรม</span>
+            <span class="navlink"><span data-icon="portfolio" data-variant="line"></span>เตรียมพอร์ต</span>
+            <span class="navlink"><span data-icon="graduation-cap" data-variant="line"></span>หามหาลัย</span>
+            <span class="navsp"></span>
+            <span class="kbd"><span data-icon="search" data-variant="line"></span>ค้นหา <kbd>Ctrl K</kbd></span>
+            <span class="iconbtn"><span data-icon="bell" data-variant="line"></span></span>
+            <span class="iconbtn"><span data-icon="user" data-variant="line"></span></span>
+          </div>
+        </div>
+        <div class="demo"><span class="cap">Event card · sample copy</span>
+          <div class="card">
+            <div class="poster"><span data-icon="camp" data-variant="color"></span></div>
+            <div style="min-width:0">
+              <h3>ค่ายตัวอย่าง: เตรียมพอร์ตสายวิศวะ</h3>
+              <div class="meta">
+                <span><span data-icon="calendar" data-variant="color"></span>12–14 ธ.ค. 2569</span>
+                <span><span data-icon="map-pin" data-variant="color"></span>กรุงเทพฯ · ออนไซต์</span>
+                <span><span data-icon="users" data-variant="color"></span>ม.4 – ม.6</span>
+                <span><span data-icon="coin" data-variant="color"></span>ฟรี</span>
+              </div>
+              <div class="chips">
+                <span class="chip ok"><span data-icon="badge-check" data-variant="line"></span>ผู้จัดยืนยันแล้ว</span>
+                <span class="chip warn"><span data-icon="hourglass" data-variant="line"></span>ปิดรับใน 5 วัน</span>
+              </div>
+              <div class="actions">
+                <span class="btn sm">ไปหน้าสมัคร<span data-icon="arrow-up-right" data-variant="line"></span></span>
+                <span class="btn sm chip" aria-label="บันทึก"><span data-icon="bookmark" data-variant="line"></span></span>
+                <span class="btn sm chip" aria-label="แชร์"><span data-icon="share" data-variant="line"></span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo"><span class="cap">Notices · color</span>
+          <div class="notes">
+            <div class="notice"><span data-icon="check-circle" data-variant="color"></span><span>ส่งข้อมูลกิจกรรมเรียบร้อยแล้ว ทีมงานจะตรวจสอบภายใน 24 ชั่วโมง</span></div>
+            <div class="notice"><span data-icon="alert-triangle" data-variant="color"></span><span>วันปิดรับสมัครยังไม่ได้รับการยืนยันจากผู้จัด</span></div>
+            <div class="notice"><span data-icon="info" data-variant="color"></span><span>ข้อมูลนี้มาจากประกาศทางการของผู้จัด</span></div>
+            <div class="notice"><span data-icon="lightbulb" data-variant="color"></span><span>เคล็ดลับ: แนบผลงานที่เกี่ยวกับคณะที่อยากเข้า</span></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sheet" id="icons" aria-labelledby="icons-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">The set</span><h2 id="icons-h">All 229 icons</h2></div>
+      <nav class="index" id="index" aria-label="Jump to a group"></nav>
+      <div class="bar" role="toolbar" aria-label="Gallery options">
+        <label class="search" for="q"><span data-icon="search" data-variant="line"></span><input id="q" type="search" placeholder="Search icons, tags, lucide names, ภาษาไทย" autocomplete="off"></label>
+        <div class="seg" id="variant" aria-label="Style"><button type="button" data-v="color" aria-pressed="true">Color</button><button type="button" data-v="duo" aria-pressed="false">Duo</button><button type="button" data-v="line" aria-pressed="false">Line</button></div>
+        <div class="seg" id="stroke"><span class="lbl">Stroke</span><button type="button" data-v="1.5" aria-pressed="false">1.5</button><button type="button" data-v="2" aria-pressed="true">2</button><button type="button" data-v="2.5" aria-pressed="false">2.5</button></div>
+        <div class="seg" id="size"><span class="lbl">Size</span><button type="button" data-v="24" aria-pressed="false">24</button><button type="button" data-v="32" aria-pressed="true">32</button><button type="button" data-v="40" aria-pressed="false">40</button></div>
+        <div class="seg" id="tone" aria-label="Line colour"><button type="button" data-v="ink" aria-pressed="true" aria-label="Ink"><span class="swatch" style="background:var(--strong)"></span></button><button type="button" data-v="blue" aria-pressed="false" aria-label="DekPort blue"><span class="swatch" style="background:var(--blue)"></span></button><button type="button" data-v="brand" aria-pressed="false" aria-label="Navy with sun fill"><span class="swatch" style="background:linear-gradient(135deg,var(--navy) 50%,var(--sun) 50%)"></span></button></div>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="browse">
+        <div class="gallery" id="gallery"></div>
+        <aside class="detail" id="detail" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet reveal" id="rules" aria-labelledby="rules-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">Style rules</span><h2 id="rules-h">What keeps them one family</h2></div>
+      <div class="rules">
+        <div class="keyline" id="keyline"></div>
+        <ol class="rulelist">
+          <li><b>24 × 24 grid, 2px clear edge</b>Shapes live inside 2–22. The build fails if a path point leaves the grid.</li>
+          <li><b>Stroke 2, round caps and joins</b>The same chunky, rounded line as the outline of the DekPort wordmark.</li>
+          <li><b>Flat fills, one shade</b>Fills are flat. The main shape gets one darker shade on its right half, the way the site's category art is lit.</li>
+          <li><b>Outline on top</b>Fills sit under the line, so the outline reads at 20px and at 96px.</li>
+          <li><b>Logo details</b>The four-point sparkle, the yellow folder and the tilted blue papers come from the logo. Reuse them; don't invent new marks.</li>
+          <li><b>Colours are variables</b>Every colour is <code>--dki-&lt;name&gt;</code> with the logo value as fallback, so a page can re-tint the set without new files.</li>
+        </ol>
+      </div>
+      <div class="head"><h3>Palette, sampled from the logo</h3></div>
+      <div class="palette"><div class="sw"><i style="background:#0a1a4f"></i><b>--dki-outline</b><span>#0a1a4f · Wordmark outline</span></div><div class="sw"><i style="background:#ffba55"></i><b>--dki-sun</b><span>#ffba55 · Folder</span></div><div class="sw"><i style="background:#f29b38"></i><b>--dki-sun2</b><span>#f29b38 · Folder shade</span></div><div class="sw"><i style="background:#60b6ff"></i><b>--dki-sky</b><span>#60b6ff · Middle paper</span></div><div class="sw"><i style="background:#3d95ef"></i><b>--dki-sky2</b><span>#3d95ef · Paper shade</span></div><div class="sw"><i style="background:#0f6b99"></i><b>--dki-sea</b><span>#0f6b99 · Back paper</span></div><div class="sw"><i style="background:#e7f3fb"></i><b>--dki-ice</b><span>#e7f3fb · Paper lines</span></div><div class="sw"><i style="background:#c8dcee"></i><b>--dki-ice2</b><span>#c8dcee · Paper shade</span></div><div class="sw"><i style="background:#f47820"></i><b>--dki-flare</b><span>#f47820 · Sparkle</span></div><div class="sw"><i style="background:#fff6e0"></i><b>--dki-cream</b><span>#fff6e0 · Highlight</span></div><div class="sw"><i style="background:#55c992"></i><b>--dki-mint</b><span>#55c992 · Success, nature</span></div><div class="sw"><i style="background:#33a874"></i><b>--dki-mint2</b><span>#33a874 · Mint shade</span></div><div class="sw"><i style="background:#ff7d96"></i><b>--dki-rose</b><span>#ff7d96 · Hearts, alerts</span></div><div class="sw"><i style="background:#e85b76"></i><b>--dki-rose2</b><span>#e85b76 · Rose shade</span></div><div class="sw"><i style="background:#ab92ff"></i><b>--dki-lilac</b><span>#ab92ff · Help, chat</span></div><div class="sw"><i style="background:#8b6ff0"></i><b>--dki-lilac2</b><span>#8b6ff0 · Lilac shade</span></div></div>
+    </div>
+  </section>
+
+  <section class="sheet reveal" id="use" aria-labelledby="use-h">
+    <div class="stack">
+      <div class="head"><span class="kicker">Use it</span><h2 id="use-h">Four ways in</h2></div>
+      <div class="note" style="right:clamp(20px,5vw,64px);top:clamp(28px,4vw,52px);--r:-4deg" aria-hidden="true">Swap the import path, keep your JSX</div>
+      <div class="shell"><div class="usage">
+        <div><h3>React</h3><p>Same props as lucide plus <code>variant</code> and <code>duoColor</code>. Server-component safe.</p>
+<pre>import { Trophy, Camp } from "@dekport/icons"
+
+&lt;Trophy variant="color" size={40} /&gt;
+&lt;Camp className="size-4" /&gt;            // line
+&lt;Camp variant="duo" duoColor="#ffba55" /&gt;</pre></div>
+        <div><h3>Swap out lucide</h3><p>Every lucide name the DekPort site imports is exported under the same name.</p>
+<pre>- import { Loader2, MapPin } from "lucide-react"
++ import { Loader2, MapPin } from "@dekport/icons/lucide"</pre></div>
+        <div><h3>Dark mode</h3><p>Two variables flip the color style for dark pages. Any other colour overrides the same way.</p>
+<pre>.dark {
+  --dki-outline: #e9eefb;
+  --dki-ice: #263650;
+  --dki-ice2: #1d2a40;
+}</pre></div>
+        <div><h3>SVG files and sprite</h3><p>One folder per style. Sprite symbols end in <code>-duo</code> or <code>-color</code>.</p>
+<pre>@dekport/icons/svg-color/trophy.svg
+@dekport/icons/svg/trophy.svg
+
+&lt;svg width="24" height="24"&gt;
+  &lt;use href="sprite.svg#dk-trophy-color" /&gt;
+&lt;/svg&gt;</pre></div>
+      </div></div>
+    </div>
+  </section>
+
+  <footer class="sheet deep foot">
+    <span data-icon="dekport" data-variant="color" data-size="64"></span>
+    <h2>Use them today.</h2>
+    <button type="button" class="install" data-install><i>$</i>npm i @dekport/icons<span class="cp"><span data-icon="copy" data-variant="line"></span></span></button>
+    <div class="install-msg" role="status"></div>
+    <div class="links">
+      <a class="btn light" href="https://github.com/Dekport/dekport-icons" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.27 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>Dekport/dekport-icons</a>
+      <a class="btn ghost" href="https://www.npmjs.com/package/@dekport/icons" target="_blank" rel="noopener">npm package</a>
+      <a class="btn ghost" href="https://dekport.com" target="_blank" rel="noopener">dekport.com</a>
+    </div>
+    <small>MIT licence · v0.1.0</small>
+  </footer>
+  </main>
+</div>
+
+<script>
+const DATA = {"name":"@dekport/icons","version":"0.1.0","palette":{"outline":"#0a1a4f","sun":"#ffba55","sun2":"#f29b38","sky":"#60b6ff","sky2":"#3d95ef","ice":"#e7f3fb","ice2":"#c8dcee","sea":"#0f6b99","flare":"#f47820","cream":"#fff6e0","mint":"#55c992","mint2":"#33a874","rose":"#ff7d96","rose2":"#e85b76","lilac":"#ab92ff","lilac2":"#8b6ff0","white":"#ffffff"},"icons":[{"name":"activity","category":"category","tags":["party","bunting","event","festival","กิจกรรม"],"aliases":["bunting"],"nodes":[["path",{"d":"M2.5 4.5Q12 9.5 21.5 4.5"}],["path",{"d":"M3.25 4.88 5.75 12.5 8.25 6.61"},1,"sun"],["path",{"d":"M9.5 6.83 12 14.2 14.5 6.83"},1,"sky"],["path",{"d":"M15.75 6.61 18.25 12.5 20.75 4.88"},1,"rose"],["path",{"d":"m5.5 17.5-1 1.8"}],["path",{"d":"M12 18.5v2"}],["path",{"d":"m18.5 17.5 1 1.8"}]]},{"name":"alert-circle","category":"status","tags":["error","notice","important"],"lucide":["AlertCircle","CircleAlert"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"rose"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"rose2"],["path",{"d":"M12 7.5v5"}],["path",{"d":"M12 16.5h.01"}]]},{"name":"alert-triangle","category":"status","tags":["warning","caution"],"lucide":["AlertTriangle","TriangleAlert"],"nodes":[["path",{"d":"M10.3 4.2a2 2 0 0 1 3.4 0l7.9 13.8a2 2 0 0 1-1.7 3H4.1a2 2 0 0 1-1.7-3Z"},1,"sun"],["path",{"d":"M12 3.25a2 2 0 0 1 1.7.95l7.9 13.8a2 2 0 0 1-1.7 3H12Z"},3,"sun2"],["path",{"d":"M12 9.5v4"}],["path",{"d":"M12 17h.01"}]]},{"name":"arrow-down","category":"arrows","tags":["down","bottom"],"lucide":["ArrowDown"],"nodes":[["path",{"d":"M12 5v14"}],["path",{"d":"m6 13 6 6 6-6"}]]},{"name":"arrow-left","category":"arrows","tags":["back","previous"],"lucide":["ArrowLeft"],"nodes":[["path",{"d":"M19 12H5"}],["path",{"d":"m11 6-6 6 6 6"}]]},{"name":"arrow-right","category":"arrows","tags":["next","forward","go"],"lucide":["ArrowRight"],"nodes":[["path",{"d":"M5 12h14"}],["path",{"d":"m13 6 6 6-6 6"}]]},{"name":"arrow-up","category":"arrows","tags":["up","top"],"lucide":["ArrowUp"],"nodes":[["path",{"d":"M12 19V5"}],["path",{"d":"m6 11 6-6 6 6"}]]},{"name":"arrow-up-down","category":"arrows","tags":["sort","order"],"lucide":["ArrowUpDown"],"nodes":[["path",{"d":"m3.5 8 4-4 4 4"}],["path",{"d":"M7.5 4v16"}],["path",{"d":"m20.5 16-4 4-4-4"}],["path",{"d":"M16.5 20V4"}]]},{"name":"arrow-up-right","category":"arrows","tags":["open","diagonal","link"],"lucide":["ArrowUpRight"],"nodes":[["path",{"d":"M7 17 17 7"}],["path",{"d":"M8 7h9v9"}]]},{"name":"award","category":"education","tags":["rosette","prize","badge"],"lucide":["Award"],"nodes":[["path",{"d":"M8.6 13.9 7.5 21l4.5-2.4 4.5 2.4-1.1-7.1"},1,"rose"],["circle",{"cx":"12","cy":"9","r":"6"},1,"sun"],["path",{"d":"M12 3a6 6 0 0 1 0 12Z"},3,"sun2"],["circle",{"cx":"12","cy":"9","r":"2.2"},1,"white"]]},{"name":"baby","category":"people","tags":["child","kid","family"],"lucide":["Baby"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sun"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sun2"],["path",{"d":"M10 10h.01"}],["path",{"d":"M14 10h.01"}],["path",{"d":"M10 14.5a2.7 2.7 0 0 0 4 0"}],["path",{"d":"M12 3a2 2 0 0 0-.6 3.9"}]]},{"name":"badge-check","category":"status","tags":["verified","official","organiser"],"lucide":["BadgeCheck"],"nodes":[["path",{"d":"M14.91 4.98A3.2 3.2 0 0 1 19.02 9.09A3.2 3.2 0 0 1 19.02 14.91A3.2 3.2 0 0 1 14.91 19.02A3.2 3.2 0 0 1 9.09 19.02A3.2 3.2 0 0 1 4.98 14.91A3.2 3.2 0 0 1 4.98 9.09A3.2 3.2 0 0 1 9.09 4.98A3.2 3.2 0 0 1 14.91 4.98Z"},1,"sky"],["path",{"d":"m8.8 12.2 2.2 2.2 4.3-4.6"}]]},{"name":"baht","category":"objects","tags":["money","thb","fee","price","บาท"],"nodes":[["path",{"d":"M7.5 5h5.8a3.3 3.3 0 0 1 0 6.6H7.5"}],["path",{"d":"M7.5 11.6h6.5a3.7 3.7 0 0 1 0 7.4H7.5Z"}],["path",{"d":"M7.5 5v14"}],["path",{"d":"M11 2.5V5"}],["path",{"d":"M11 19v2.5"}]]},{"name":"banknote","category":"objects","tags":["money","cash","prize","fee"],"lucide":["Banknote"],"nodes":[["rect",{"x":"2.5","y":"6","width":"19","height":"12","rx":"3"},1,"mint"],["circle",{"cx":"12","cy":"12","r":"2.5"},1,"mint2"],["path",{"d":"M6 12h.01"}],["path",{"d":"M18 12h.01"}]]},{"name":"bar-chart","category":"charts","tags":["statistics","analytics","stats"],"lucide":["BarChart3","ChartBar","BarChart","ChartColumn"],"nodes":[["path",{"d":"M4 4v13a3 3 0 0 0 3 3h13"}],["path",{"d":"M9 16v-4"}],["path",{"d":"M13.5 16V8"}],["path",{"d":"M18 16v-6"}]]},{"name":"bell","category":"communication","tags":["notification","alert","reminder"],"lucide":["Bell"],"nodes":[["path",{"d":"M12 3v1.8"}],["path",{"d":"M5 17.5h14l-1.2-1.6a3 3 0 0 1-.6-1.8V11a5.2 5.2 0 0 0-10.4 0v3.1a3 3 0 0 1-.6 1.8Z"},1,"sun"],["path",{"d":"M12 5.8a5.2 5.2 0 0 1 5.2 5.2v3.1a3 3 0 0 0 .6 1.8l1.2 1.6h-7Z"},3,"sun2"],["path",{"d":"M10 20.5a2.3 2.3 0 0 0 4 0"}]]},{"name":"bell-ring","category":"communication","tags":["notify","alarm","reminder on"],"lucide":["BellRing"],"nodes":[["path",{"d":"M12 3v1.8"}],["path",{"d":"M5 17.5h14l-1.2-1.6a3 3 0 0 1-.6-1.8V11a5.2 5.2 0 0 0-10.4 0v3.1a3 3 0 0 1-.6 1.8Z"},1,"sun"],["path",{"d":"M12 5.8a5.2 5.2 0 0 1 5.2 5.2v3.1a3 3 0 0 0 .6 1.8l1.2 1.6h-7Z"},3,"sun2"],["path",{"d":"M10 20.5a2.3 2.3 0 0 0 4 0"}],["path",{"d":"M2.8 8.5a9 9 0 0 1 2.4-4"}],["path",{"d":"M21.2 8.5a9 9 0 0 0-2.4-4"}]]},{"name":"book","category":"education","tags":["read","library"],"nodes":[["path",{"d":"M5 19V6a3 3 0 0 1 3-3h11v18H7a2 2 0 0 1-2-2Z"},1,"sky"],["path",{"d":"M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2Z"},3,"ice"],["path",{"d":"M5 19a2 2 0 0 1 2-2h12"}]]},{"name":"book-marked","category":"education","tags":["bookmark","saved reading"],"lucide":["BookMarked"],"nodes":[["path",{"d":"M5 19V6a3 3 0 0 1 3-3h11v18H7a2 2 0 0 1-2-2Z"},1,"sky"],["path",{"d":"M5 19a2 2 0 0 1 2-2h12v4H7a2 2 0 0 1-2-2Z"},3,"ice"],["path",{"d":"M10 3v7l2.2-1.6 2.3 1.6V3Z"},3,"rose"],["path",{"d":"M5 19a2 2 0 0 1 2-2h12"}],["path",{"d":"M10 3v7l2.2-1.6 2.3 1.6V3"}]]},{"name":"book-open","category":"education","tags":["read","summary book","learn"],"lucide":["BookOpen"],"nodes":[["path",{"d":"M12 7c-1.8-1.6-4.5-2.5-9-2.5v13c4.5 0 7.2.9 9 2.5 1.8-1.6 4.5-2.5 9-2.5v-13c-4.5 0-7.2.9-9 2.5Z"},1,"ice"],["path",{"d":"M12 7c1.8-1.6 4.5-2.5 9-2.5v13c-4.5 0-7.2.9-9 2.5Z"},3,"ice2"],["path",{"d":"M12 7v13"}]]},{"name":"bookmark","category":"interface","tags":["save","favorite","บันทึก"],"lucide":["Bookmark"],"nodes":[["path",{"d":"M6 6.5A3.5 3.5 0 0 1 9.5 3h5A3.5 3.5 0 0 1 18 6.5V21l-6-4-6 4Z"},1,"rose"],["path",{"d":"M12 3h2.5A3.5 3.5 0 0 1 18 6.5V21l-6-4Z"},3,"rose2"]]},{"name":"bot","category":"people","tags":["ai","assistant","robot"],"lucide":["Bot"],"nodes":[["rect",{"x":"4","y":"8","width":"16","height":"12","rx":"3.5"},1,"sky"],["path",{"d":"M6.5 13a2.5 2.5 0 0 1 2.5-2.5h6a2.5 2.5 0 0 1 2.5 2.5v2a2.5 2.5 0 0 1-2.5 2.5H9A2.5 2.5 0 0 1 6.5 15Z"},3,"white"],["path",{"d":"M12 8V5"}],["circle",{"cx":"12","cy":"4","r":"1"},1,"rose"],["path",{"d":"M9 13v1.5"}],["path",{"d":"M15 13v1.5"}],["path",{"d":"M2 13v3"}],["path",{"d":"M22 13v3"}]]},{"name":"brain","category":"education","tags":["think","mind","skill"],"lucide":["Brain"],"nodes":[["path",{"d":"M12 5.5a3 3 0 0 0-5.2-.8A3 3 0 0 0 4.5 9a3.2 3.2 0 0 0 .3 5.7 3.3 3.3 0 0 0 3.7 4.8A3 3 0 0 0 12 20Z"},1,"rose"],["path",{"d":"M12 5.5a3 3 0 0 1 5.2-.8A3 3 0 0 1 19.5 9a3.2 3.2 0 0 1-.3 5.7 3.3 3.3 0 0 1-3.7 4.8A3 3 0 0 1 12 20Z"},1,"rose2"],["path",{"d":"M12 5.5V20"}],["path",{"d":"M8.5 9.5a2.2 2.2 0 0 1 1.8 2.2"}],["path",{"d":"M15.5 9.5a2.2 2.2 0 0 0-1.8 2.2"}],["path",{"d":"M7.5 15.5a2 2 0 0 0 2-1"}],["path",{"d":"M16.5 15.5a2 2 0 0 1-2-1"}]]},{"name":"briefcase","category":"category","tags":["job","work","internship"],"aliases":["internship"],"lucide":["Briefcase","BriefcaseBusiness"],"nodes":[["rect",{"x":"3","y":"7","width":"18","height":"13.5","rx":"3.5"},1,"sky"],["path",{"d":"M15.5 7h2A3.5 3.5 0 0 1 21 10.5v6.5a3.5 3.5 0 0 1-3.5 3.5h-2Z"},3,"sky2"],["path",{"d":"M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7"}],["path",{"d":"M3 13h7"}],["path",{"d":"M14 13h7"}],["rect",{"x":"10","y":"11.5","width":"4","height":"3","rx":"1"},1,"sun"]]},{"name":"bug","category":"devices","tags":["issue","error","report"],"lucide":["Bug"],"nodes":[["rect",{"x":"7","y":"6.5","width":"10","height":"14","rx":"5"},1,"mint"],["path",{"d":"M9 7V6a3 3 0 0 1 6 0v1"}],["path",{"d":"M12 11v9"}],["path",{"d":"M3.5 13H7"}],["path",{"d":"M17 13h3.5"}],["path",{"d":"m4 8.5 3.2 1.6"}],["path",{"d":"m20 8.5-3.2 1.6"}],["path",{"d":"m4 19.5 3.4-2"}],["path",{"d":"m20 19.5-3.4-2"}]]},{"name":"building","category":"places","tags":["office","company","organisation"],"lucide":["Building","Building2"],"nodes":[["rect",{"x":"5","y":"3","width":"14","height":"18","rx":"3"},1,"ice"],["path",{"d":"M12 3h4a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-4Z"},3,"ice2"],["path",{"d":"M9 7.5h.01"}],["path",{"d":"M12 7.5h.01"}],["path",{"d":"M15 7.5h.01"}],["path",{"d":"M9 11.5h.01"}],["path",{"d":"M12 11.5h.01"}],["path",{"d":"M15 11.5h.01"}],["path",{"d":"M10 21v-3.5a2 2 0 0 1 4 0V21"},1,"sky"]]},{"name":"calculator","category":"education","tags":["gpax","score","math"],"lucide":["Calculator"],"nodes":[["rect",{"x":"4.5","y":"3","width":"15","height":"18","rx":"3.5"},1,"ice"],["rect",{"x":"8","y":"6.5","width":"8","height":"3","rx":"1"},1,"sky"],["path",{"d":"M8.5 13.5h.01"}],["path",{"d":"M12 13.5h.01"}],["path",{"d":"M15.5 13.5h.01"}],["path",{"d":"M8.5 17h.01"}],["path",{"d":"M12 17h.01"}],["path",{"d":"M15.5 17h.01"}]]},{"name":"calendar","category":"time","tags":["date","event","schedule","ปฏิทิน"],"lucide":["Calendar"],"nodes":[["rect",{"x":"3","y":"4.5","width":"18","height":"16.5","rx":"3.5"},1,"ice"],["path",{"d":"M3 9.5V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v1.5Z"},3,"sky"],["path",{"d":"M3 9.5h18"}],["path",{"d":"M8 2.5v4"}],["path",{"d":"M16 2.5v4"}]]},{"name":"calendar-check","category":"time","tags":["attending","confirmed","registered"],"lucide":["CalendarCheck"],"nodes":[["rect",{"x":"3","y":"4.5","width":"18","height":"16.5","rx":"3.5"},1,"ice"],["path",{"d":"M3 9.5V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v1.5Z"},3,"sky"],["path",{"d":"M3 9.5h18"}],["path",{"d":"M8 2.5v4"}],["path",{"d":"M16 2.5v4"}],["path",{"d":"m9 15.3 2.1 2.1 4-4"}]]},{"name":"calendar-days","category":"time","tags":["date","month","schedule"],"lucide":["CalendarDays"],"nodes":[["rect",{"x":"3","y":"4.5","width":"18","height":"16.5","rx":"3.5"},1,"ice"],["path",{"d":"M3 9.5V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v1.5Z"},3,"sky"],["path",{"d":"M3 9.5h18"}],["path",{"d":"M8 2.5v4"}],["path",{"d":"M16 2.5v4"}],["path",{"d":"M8 13.5h.01"}],["path",{"d":"M12 13.5h.01"}],["path",{"d":"M16 13.5h.01"}],["path",{"d":"M8 17h.01"}],["path",{"d":"M12 17h.01"}]]},{"name":"calendar-plus","category":"time","tags":["add to calendar","new event"],"lucide":["CalendarPlus"],"nodes":[["rect",{"x":"3","y":"4.5","width":"18","height":"16.5","rx":"3.5"},1,"ice"],["path",{"d":"M3 9.5V8a3.5 3.5 0 0 1 3.5-3.5h11A3.5 3.5 0 0 1 21 8v1.5Z"},3,"sky"],["path",{"d":"M3 9.5h18"}],["path",{"d":"M8 2.5v4"}],["path",{"d":"M16 2.5v4"}],["path",{"d":"M12 12.5v5.5"}],["path",{"d":"M9.2 15.2h5.6"}]]},{"name":"camera","category":"media","tags":["photo","capture"],"lucide":["Camera"],"nodes":[["path",{"d":"M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.5-2.2h6L16.5 6h2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5Z"},1,"sky"],["circle",{"cx":"12","cy":"12.8","r":"3.6"},1,"ice"]]},{"name":"camp","category":"category","tags":["tent","outdoor","ค่าย"],"aliases":["tent"],"lucide":["Tent"],"nodes":[["path",{"d":"M3.8 19.5 12 6l8.2 13.5"},1,"sun"],["path",{"d":"M12 6l8.2 13.5H12Z"},3,"sun2"],["path",{"d":"M2.5 19.5h19"}],["path",{"d":"M10.2 3 12 6l1.8-3"}],["path",{"d":"M9.3 19.5 12 14.8l2.7 4.7Z"},3,"sea"],["path",{"d":"M9.3 19.5 12 14.8l2.7 4.7"}]]},{"name":"car","category":"places","tags":["transport","drive","travel"],"lucide":["Car"],"nodes":[["path",{"d":"M5 17H3.5v-4.2a2 2 0 0 1 .6-1.4L6 9.5l1.7-3.4A2 2 0 0 1 9.5 5h5a2 2 0 0 1 1.8 1.1L18 9.5l1.9 1.9a2 2 0 0 1 .6 1.4V17H19"},1,"rose"],["circle",{"cx":"7","cy":"17","r":"2"},1,"white"],["circle",{"cx":"17","cy":"17","r":"2"},1,"white"],["path",{"d":"M9 17h6"}],["path",{"d":"M6 9.5h12"}]]},{"name":"certificate","category":"category","tags":["diploma","document","scholarship"],"aliases":["scholarship"],"nodes":[["path",{"d":"M12 20.5H6a3 3 0 0 1-3-3v-11a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3V9.5"},1,"ice"],["path",{"d":"M3 6.5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v.5H3Z"},3,"sky"],["path",{"d":"M7 8h10"}],["path",{"d":"M7 12h4.5"}],["path",{"d":"M15.2 15.9 14.5 20.5l2.5-1.3 2.5 1.3-.7-4.6"},1,"rose"],["circle",{"cx":"17","cy":"13.5","r":"3"},1,"flare"]]},{"name":"check","category":"interface","tags":["done","ok","tick"],"lucide":["Check"],"nodes":[["path",{"d":"M5 12.5 9.5 17 19 7"}]]},{"name":"check-circle","category":"status","tags":["success","done","verified"],"lucide":["CheckCircle","CheckCircle2","CircleCheck","CircleCheckBig"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"mint"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"mint2"],["path",{"d":"m8 12.3 2.8 2.8 5.2-5.6"}]]},{"name":"check-square","category":"interface","tags":["checkbox","done","task"],"lucide":["CheckSquare","SquareCheck"],"nodes":[["rect",{"x":"3.5","y":"3.5","width":"17","height":"17","rx":"4"},1,"mint"],["path",{"d":"m8 12.3 2.8 2.8L16.3 9.5"}]]},{"name":"chevron-down","category":"arrows","tags":["expand","dropdown"],"lucide":["ChevronDown"],"nodes":[["path",{"d":"m6 9 6 6 6-6"}]]},{"name":"chevron-left","category":"arrows","tags":["previous","back"],"lucide":["ChevronLeft"],"nodes":[["path",{"d":"m15 6-6 6 6 6"}]]},{"name":"chevron-right","category":"arrows","tags":["next","more"],"lucide":["ChevronRight"],"nodes":[["path",{"d":"m9 6 6 6-6 6"}]]},{"name":"chevron-up","category":"arrows","tags":["collapse"],"lucide":["ChevronUp"],"nodes":[["path",{"d":"m6 15 6-6 6 6"}]]},{"name":"chevrons-left","category":"arrows","tags":["first","rewind"],"lucide":["ChevronsLeft"],"nodes":[["path",{"d":"m11.5 6-6 6 6 6"}],["path",{"d":"m18.5 6-6 6 6 6"}]]},{"name":"chevrons-right","category":"arrows","tags":["last","skip"],"lucide":["ChevronsRight"],"nodes":[["path",{"d":"m5.5 6 6 6-6 6"}],["path",{"d":"m12.5 6 6 6-6 6"}]]},{"name":"chevrons-up-down","category":"arrows","tags":["select","combobox"],"lucide":["ChevronsUpDown"],"nodes":[["path",{"d":"m7 9 5-5 5 5"}],["path",{"d":"m7 15 5 5 5-5"}]]},{"name":"circle","category":"interface","tags":["shape","radio","empty"],"lucide":["Circle"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"ice"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"ice2"]]},{"name":"circle-dot","category":"interface","tags":["radio","selected"],"lucide":["CircleDot"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"ice"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"ice2"],["circle",{"cx":"12","cy":"12","r":"1"}]]},{"name":"clipboard-check","category":"files","tags":["completed","approved","exam"],"lucide":["ClipboardCheck"],"nodes":[["path",{"d":"M8.5 4H7a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-1.5"},1,"ice"],["rect",{"x":"8.5","y":"2.5","width":"7","height":"3.5","rx":"1.5"},1,"sky"],["path",{"d":"m9 13.5 2 2 4-4"}]]},{"name":"clipboard-list","category":"files","tags":["checklist","requirements","form"],"lucide":["ClipboardList"],"nodes":[["path",{"d":"M8.5 4H7a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3h-1.5"},1,"ice"],["rect",{"x":"8.5","y":"2.5","width":"7","height":"3.5","rx":"1.5"},1,"sky"],["path",{"d":"M8.5 11h.01"}],["path",{"d":"M11.5 11H16"}],["path",{"d":"M8.5 15.5h.01"}],["path",{"d":"M11.5 15.5H16"}]]},{"name":"clock","category":"time","tags":["time","hour","duration"],"lucide":["Clock","Clock3","Clock4"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sun"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sun2"],["path",{"d":"M12 7v5l3.5 2"}]]},{"name":"cloud","category":"nature","tags":["weather","storage"],"lucide":["Cloud"],"nodes":[["path",{"d":"M7 19a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 11a4 4 0 0 1-.5 8Z"},1,"ice"]]},{"name":"cloud-rain","category":"nature","tags":["weather","rain"],"lucide":["CloudRain"],"nodes":[["path",{"d":"M7.2 15a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17.4 8a3.5 3.5 0 0 1-.4 7Z"},1,"ice"],["path",{"d":"m8.5 18.5-1 2.5"}],["path",{"d":"m12.5 18.5-1 2.5"}],["path",{"d":"m16.5 18.5-1 2.5"}]]},{"name":"code","category":"devices","tags":["programming","developer","html"],"lucide":["Code","Code2"],"nodes":[["path",{"d":"m7.5 7.5-4.5 4.5 4.5 4.5"}],["path",{"d":"m16.5 7.5 4.5 4.5-4.5 4.5"}],["path",{"d":"m13.5 5-3 14"}]]},{"name":"coffee","category":"objects","tags":["break","cafe","drink"],"lucide":["Coffee"],"nodes":[["path",{"d":"M4 9h12v5.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5Z"},1,"rose"],["path",{"d":"M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"}],["path",{"d":"M8 3.5v2"}],["path",{"d":"M12 3.5v2"}]]},{"name":"coin","category":"objects","tags":["money","price","baht","scholarship"],"lucide":["BadgeDollarSign","CircleDollarSign"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sun"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sun2"],["path",{"d":"M14.5 9.2A2.5 2.5 0 0 0 12.2 7.8h-.6a2.1 2.1 0 0 0 0 4.2h.8a2.1 2.1 0 0 1 0 4.2h-.6a2.5 2.5 0 0 1-2.3-1.4"}],["path",{"d":"M12 6.3v1.5"}],["path",{"d":"M12 16.2v1.5"}]]},{"name":"compass","category":"places","tags":["explore","discover","direction"],"lucide":["Compass"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"ice"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"ice2"],["path",{"d":"m15.5 8.5-2 5-5 2 2-5Z"},1,"flare"]]},{"name":"construction","category":"status","tags":["maintenance","work in progress","barrier"],"lucide":["Construction"],"nodes":[["rect",{"x":"2.5","y":"7","width":"19","height":"7","rx":"1.5"},1,"sun"],["path",{"d":"m7.5 7-4 7"}],["path",{"d":"m13.5 7-4 7"}],["path",{"d":"m19.5 7-4 7"}],["path",{"d":"M6 14v6"}],["path",{"d":"M18 14v6"}],["path",{"d":"M6 7V4.5"}],["path",{"d":"M18 7V4.5"}]]},{"name":"cookie","category":"objects","tags":["consent","privacy","tracking"],"lucide":["Cookie"],"nodes":[["path",{"d":"M20.9 12.6A9 9 0 1 1 11.4 3a3 3 0 0 0 3.6 3.6 3 3 0 0 0 3.4 3.4 3 3 0 0 0 2.5 2.6Z"},1,"sun"],["path",{"d":"M8.5 9.5h.01"}],["path",{"d":"M15.5 15h.01"}],["path",{"d":"M10 15.5h.01"}],["path",{"d":"M12 12h.01"}]]},{"name":"copy","category":"interface","tags":["duplicate","clipboard"],"lucide":["Copy"],"nodes":[["path",{"d":"M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2v-5a3 3 0 0 1 3-3Z"},3,"sky"],["rect",{"x":"8","y":"8","width":"13","height":"13","rx":"3"},1,"ice"],["path",{"d":"M16 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"}]]},{"name":"corner-down-left","category":"arrows","tags":["enter","return","submit"],"lucide":["CornerDownLeft"],"nodes":[["path",{"d":"M20 5v6a3 3 0 0 1-3 3H5"}],["path",{"d":"m9 10-4 4 4 4"}]]},{"name":"cpu","category":"devices","tags":["chip","tech","computer"],"lucide":["Cpu"],"nodes":[["rect",{"x":"5.5","y":"5.5","width":"13","height":"13","rx":"2.5"},1,"mint"],["rect",{"x":"9.5","y":"9.5","width":"5","height":"5","rx":"1"},1,"sea"],["path",{"d":"M9.5 2.5v3"}],["path",{"d":"M14.5 2.5v3"}],["path",{"d":"M9.5 18.5v3"}],["path",{"d":"M14.5 18.5v3"}],["path",{"d":"M2.5 9.5h3"}],["path",{"d":"M2.5 14.5h3"}],["path",{"d":"M18.5 9.5h3"}],["path",{"d":"M18.5 14.5h3"}]]},{"name":"cross","category":"objects","tags":["medical","church","plus"],"lucide":["Cross"],"nodes":[["path",{"d":"M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6Z"},1,"rose"]]},{"name":"crown","category":"education","tags":["top","best","king"],"lucide":["Crown"],"nodes":[["path",{"d":"M4 8.5 7.6 13 12 5.5l4.4 7.5L20 8.5l-1.5 9.5h-13Z"},1,"sun"],["path",{"d":"M12 5.5l4.4 7.5L20 8.5l-1.5 9.5H12Z"},3,"sun2"],["path",{"d":"M5.5 21h13"}]]},{"name":"deadline","category":"category","tags":["calendar","clock","closing","ปิดรับสมัคร"],"aliases":["calendar-clock"],"lucide":["CalendarClock"],"nodes":[["path",{"d":"M20.5 10V8a3.5 3.5 0 0 0-3.5-3.5H7A3.5 3.5 0 0 0 3.5 8v9.5A3.5 3.5 0 0 0 7 21h3.5"},1,"ice"],["path",{"d":"M3.5 9.5V8A3.5 3.5 0 0 1 7 4.5h10A3.5 3.5 0 0 1 20.5 8v1.5Z"},3,"sky"],["path",{"d":"M3.5 9.5h17"}],["path",{"d":"M8 2.5v4"}],["path",{"d":"M16 2.5v4"}],["circle",{"cx":"17","cy":"17","r":"4.2"},1,"sun"],["path",{"d":"M17 12.8a4.2 4.2 0 0 1 0 8.4Z"},3,"sun2"],["path",{"d":"M17 15v2.1l1.4 1.2"}]]},{"name":"dekport","category":"brand","tags":["logo","brand","portfolio","folder","sparkle","เด็กพอร์ต"],"nodes":[["path",{"d":"M5 10V5a2 2 0 0 1 2-2h4.5L14 5.5V12"},1,"sky"],["path",{"d":"M8 6.8h3"}],["path",{"d":"M3 12.5A2.5 2.5 0 0 1 5.5 10h2.7a1.6 1.6 0 0 1 1.3.7l1 1.3h5.5a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5H5.5A2.5 2.5 0 0 1 3 18Z"},1,"sun"],["path",{"d":"M19 2.6C19 4.11 20.86 6.2 22.2 6.2C20.86 6.2 19 8.29 19 9.8C19 8.29 17.14 6.2 15.8 6.2C17.14 6.2 19 4.11 19 2.6Z"},1,"flare"]]},{"name":"dollar","category":"objects","tags":["money","usd","price"],"lucide":["DollarSign"],"nodes":[["path",{"d":"M12 2.5v19"}],["path",{"d":"M16.5 7c-.7-1.6-2.4-2.6-4.5-2.6h-.4C9.1 4.4 7.3 5.9 7.3 8c0 2.1 1.8 3.1 4.2 3.6l1.2.2c2.5.5 4.3 1.6 4.3 3.8 0 2.2-2 3.9-4.6 3.9h-.6c-2.3 0-4.1-1.1-4.8-2.8"}]]},{"name":"door-open","category":"interface","tags":["enter","open house","admission"],"lucide":["DoorOpen"],"nodes":[["path",{"d":"M2.5 21h19"}],["path",{"d":"M14 4h3a2 2 0 0 1 2 2v15h-5Z"},3,"sea"],["path",{"d":"M14 4h3a2 2 0 0 1 2 2v15"}],["path",{"d":"M5 21V5.2a1.5 1.5 0 0 1 1.2-1.5l6-1.4A1.5 1.5 0 0 1 14 3.8V21Z"},1,"sun"],["path",{"d":"M10.5 12.5v.01"}]]},{"name":"download","category":"interface","tags":["save","export"],"lucide":["Download"],"nodes":[["path",{"d":"M12 4v11"}],["path",{"d":"m7.5 10.5 4.5 4.5 4.5-4.5"}],["path",{"d":"M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"}]]},{"name":"dumbbell","category":"objects","tags":["gym","fitness","sport"],"lucide":["Dumbbell"],"nodes":[["rect",{"x":"4","y":"6","width":"4","height":"12","rx":"1.5"},1,"sky"],["rect",{"x":"16","y":"6","width":"4","height":"12","rx":"1.5"},1,"sky"],["path",{"d":"M8 12h8"}],["path",{"d":"M2.5 9.5v5"}],["path",{"d":"M21.5 9.5v5"}]]},{"name":"external-link","category":"arrows","tags":["open","new tab","source"],"lucide":["ExternalLink"],"nodes":[["path",{"d":"M14 4h6v6"}],["path",{"d":"m20 4-8 8"}],["path",{"d":"M18 14v3a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h3"}]]},{"name":"eye","category":"interface","tags":["view","visible","show"],"lucide":["Eye"],"nodes":[["path",{"d":"M2.5 12C4.5 8 8 5.5 12 5.5s7.5 2.5 9.5 6.5c-2 4-5.5 6.5-9.5 6.5S4.5 16 2.5 12Z"},1,"white"],["circle",{"cx":"12","cy":"12","r":"3"},1,"sky"]]},{"name":"eye-off","category":"interface","tags":["hide","hidden","invisible"],"lucide":["EyeOff"],"nodes":[["path",{"d":"M10.4 5.6A9 9 0 0 1 12 5.5c4 0 7.5 2.5 9.5 6.5a14 14 0 0 1-2.1 3.1"}],["path",{"d":"M6.6 6.6C4.9 7.8 3.5 9.7 2.5 12c2 4 5.5 6.5 9.5 6.5 1.9 0 3.6-.6 5.1-1.5"}],["path",{"d":"M9.9 9.9a3 3 0 0 0 4.2 4.2"}],["path",{"d":"m3 3 18 18"}]]},{"name":"file","category":"files","tags":["document","page"],"lucide":["File"],"nodes":[["path",{"d":"M14 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Z"},1,"ice"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4Z"},3,"sky"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4"}]]},{"name":"file-check","category":"files","tags":["approved document","submitted"],"lucide":["FileCheck","FileCheck2"],"nodes":[["path",{"d":"M14 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Z"},1,"ice"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4Z"},3,"sky"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4"}],["path",{"d":"m9 15 2 2 4-4"}]]},{"name":"file-text","category":"files","tags":["document","article","details"],"lucide":["FileText"],"nodes":[["path",{"d":"M14 3H7a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V9Z"},1,"ice"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4Z"},3,"sky"],["path",{"d":"M14 3v4a2 2 0 0 0 2 2h4"}],["path",{"d":"M8 9h2.5"}],["path",{"d":"M8 13h8"}],["path",{"d":"M8 17h6"}]]},{"name":"film","category":"media","tags":["video","movie","clip"],"lucide":["Film"],"nodes":[["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"4"},1,"ice"],["path",{"d":"M7.5 3v18"}],["path",{"d":"M16.5 3v18"}],["path",{"d":"M3 12h18"}],["path",{"d":"M3 7.5h4.5"}],["path",{"d":"M3 16.5h4.5"}],["path",{"d":"M16.5 7.5H21"}],["path",{"d":"M16.5 16.5H21"}]]},{"name":"filter","category":"interface","tags":["funnel","refine"],"lucide":["Filter"],"nodes":[["path",{"d":"M4.5 4h15a1 1 0 0 1 .8 1.6L14 13v6l-4 2v-8L3.7 5.6A1 1 0 0 1 4.5 4Z"},1,"lilac"]]},{"name":"flag","category":"interface","tags":["report","milestone"],"lucide":["Flag"],"nodes":[["path",{"d":"M5 21V4"}],["path",{"d":"M5 4.5c2.3-1.4 4.7-1.4 7 0s4.7 1.4 7 0v9c-2.3 1.4-4.7 1.4-7 0s-4.7-1.4-7 0Z"},1,"rose"]]},{"name":"flame","category":"nature","tags":["hot","trending","popular"],"lucide":["Flame"],"nodes":[["path",{"d":"M12 21.5c-3.9 0-7-2.8-7-6.6 0-2.6 1.4-4.5 2.8-6 .5 1.6 1.4 2.6 2.6 3C10 8 11.5 5 14.5 2.5c.3 3.5 4.5 5.9 4.5 12.2 0 3.9-3.1 6.8-7 6.8Z"},1,"flare"],["path",{"d":"M12 21.5a2.8 2.8 0 0 1-2.8-2.8c0-1.6 1.3-2.5 2.3-3.8.4 1 1.3 1.5 2 1.8.8.4 1.3 1.1 1.3 2a2.8 2.8 0 0 1-2.8 2.8Z"},1,"sun"]]},{"name":"flask","category":"education","tags":["science","lab","chemistry"],"lucide":["FlaskConical"],"nodes":[["path",{"d":"M8.5 3h7"}],["path",{"d":"M10 3v6.2L4.8 17.7A2.2 2.2 0 0 0 6.7 21h10.6a2.2 2.2 0 0 0 1.9-3.3L14 9.2V3"},1,"ice"],["path",{"d":"M6.76 14.5h10.48L19.2 17.7a2.2 2.2 0 0 1-1.9 3.3H6.7a2.2 2.2 0 0 1-1.9-3.4Z"},3,"mint"],["path",{"d":"M7 14.5h10"}]]},{"name":"focus","category":"interface","tags":["center","aim"],"lucide":["Focus"],"nodes":[["path",{"d":"M3.5 8V6.5a3 3 0 0 1 3-3H8"}],["path",{"d":"M16 3.5h1.5a3 3 0 0 1 3 3V8"}],["path",{"d":"M20.5 16v1.5a3 3 0 0 1-3 3H16"}],["path",{"d":"M8 20.5H6.5a3 3 0 0 1-3-3V16"}],["circle",{"cx":"12","cy":"12","r":"3"},1,"sky"]]},{"name":"folder","category":"files","tags":["directory","collection"],"lucide":["Folder"],"nodes":[["path",{"d":"M3 7a3 3 0 0 1 3-3h3.2a2 2 0 0 1 1.6.8L12 6.5h6a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"},1,"sun"],["path",{"d":"M3 9.5V7a3 3 0 0 1 3-3h3.2a2 2 0 0 1 1.6.8L12 6.5h6a3 3 0 0 1 3 3Z"},3,"sun2"]]},{"name":"folder-open","category":"files","tags":["browse","directory"],"lucide":["FolderOpen"],"nodes":[["path",{"d":"M3 17V7a3 3 0 0 1 3-3h3.2a2 2 0 0 1 1.6.8L12 6.5h5a3 3 0 0 1 3 3v1H7.2a2 2 0 0 0-1.8 1.2Z"},3,"sun2"],["path",{"d":"M3 17V7a3 3 0 0 1 3-3h3.2a2 2 0 0 1 1.6.8L12 6.5h5a3 3 0 0 1 3 3v1"}],["path",{"d":"M3 17l2.4-5.3A2 2 0 0 1 7.2 10.5h12.6a1.2 1.2 0 0 1 1.1 1.7l-2.6 6.1a2.8 2.8 0 0 1-2.6 1.7H6a3 3 0 0 1-3-3Z"},1,"sun"]]},{"name":"frown","category":"people","tags":["sad","not found","error"],"lucide":["Frown"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sun"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sun2"],["path",{"d":"M8.5 16.5a4.5 4.5 0 0 1 7 0"}],["path",{"d":"M9 9.5h.01"}],["path",{"d":"M15 9.5h.01"}]]},{"name":"function-square","category":"education","tags":["math","formula","function"],"lucide":["FunctionSquare","SquareFunction"],"nodes":[["rect",{"x":"3.5","y":"3.5","width":"17","height":"17","rx":"4"},1,"lilac"],["path",{"d":"M9.5 17c1.5 0 2.5-1 2.5-2.5v-5C12 8 13 7 14.5 7"}],["path",{"d":"M9.5 11.5h5"}]]},{"name":"gamepad","category":"devices","tags":["game","esports","play"],"lucide":["Gamepad2","Gamepad"],"nodes":[["path",{"d":"M6.5 7h11a4.5 4.5 0 0 1 4.4 5.5l-1 4.4a2.6 2.6 0 0 1-4.6 1L15 16H9l-1.3 1.9a2.6 2.6 0 0 1-4.6-1l-1-4.4A4.5 4.5 0 0 1 6.5 7Z"},1,"lilac"],["path",{"d":"M7.5 10.5v3"}],["path",{"d":"M6 12h3"}],["path",{"d":"M15.5 12.5h.01"}],["path",{"d":"M17.5 10.5h.01"}]]},{"name":"gauge","category":"status","tags":["speed","performance","meter"],"lucide":["Gauge"],"nodes":[["path",{"d":"M4.2 17.5a9 9 0 1 1 15.6 0Z"},3,"ice"],["path",{"d":"M4.2 17.5a9 9 0 1 1 15.6 0"}],["path",{"d":"m12 13 3.5-3.5"}],["circle",{"cx":"12","cy":"13","r":"1.5"},1,"flare"]]},{"name":"globe","category":"communication","tags":["web","world","website","language"],"lucide":["Globe","Globe2"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sky"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sky2"],["path",{"d":"M3 12h18"}],["path",{"d":"M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18Z"}]]},{"name":"graduation-cap","category":"category","tags":["study","admission","tcas","university"],"lucide":["GraduationCap"],"nodes":[["path",{"d":"M6.5 11.3V16c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3v-4.7"},1,"sea"],["path",{"d":"M2.5 9 12 4.5 21.5 9 12 13.5Z"},1,"sky"],["path",{"d":"M21.5 9v5"}],["circle",{"cx":"21.5","cy":"15","r":"1.3"},4,"sun"]]},{"name":"grid","category":"interface","tags":["table","cells"],"lucide":["Grid3X3","Table2"],"nodes":[["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"4"},1,"ice"],["path",{"d":"M9 3v18"}],["path",{"d":"M15 3v18"}],["path",{"d":"M3 9h18"}],["path",{"d":"M3 15h18"}]]},{"name":"grip","category":"interface","tags":["drag","handle"],"lucide":["GripHorizontal"],"nodes":[["path",{"d":"M6 9.5h.01"}],["path",{"d":"M12 9.5h.01"}],["path",{"d":"M18 9.5h.01"}],["path",{"d":"M6 14.5h.01"}],["path",{"d":"M12 14.5h.01"}],["path",{"d":"M18 14.5h.01"}]]},{"name":"handshake","category":"people","tags":["partner","deal","agreement","พาร์ทเนอร์"],"lucide":["Handshake"],"nodes":[["path",{"d":"M3 9h3l3.5-2 3.2-.4 2.3.1 3 2.3h3v5.5h-3l-1.1-1.9-2.3 2.1-2.4 1.8-2.1 2.1-4.6-4.1H3Z"},3,"sun2"],["path",{"d":"M3 7.5v8"}],["path",{"d":"M21 7.5v8"}],["path",{"d":"M3 9h3l3.5-2"}],["path",{"d":"M21 9h-3l-3-2.3a2 2 0 0 0-2.3-.1L9.5 8.7a1.5 1.5 0 0 0 1.4 2.6l2.6-1.2 4.5 4.4H21"},1,"sun"],["path",{"d":"M3 14.5h2.5l4.6 4.1a1.5 1.5 0 0 0 2.1-2.1"}],["path",{"d":"m12.2 16.5.3.3a1.5 1.5 0 0 0 2.1-2.1"}],["path",{"d":"m14.6 14.7.2.2a1.5 1.5 0 0 0 2.1-2.1"}]]},{"name":"headphones","category":"media","tags":["audio","listen","podcast"],"lucide":["Headphones"],"nodes":[["path",{"d":"M3.5 18v-5.5a8.5 8.5 0 0 1 17 0V18"}],["path",{"d":"M3.5 14h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 2 2 0 0 1-2-2Z"},1,"lilac"],["path",{"d":"M20.5 14h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2 2 2 0 0 0 2-2Z"},1,"lilac"]]},{"name":"heart","category":"interface","tags":["like","love","favorite"],"lucide":["Heart"],"nodes":[["path",{"d":"M12 20 4.69 12.05a4.5 4.5 0 1 1 7.31-5.11 4.5 4.5 0 1 1 7.31 5.11Z"},1,"rose"],["path",{"d":"M12 6.94a4.5 4.5 0 1 1 7.31 5.11L12 20Z"},3,"rose2"],["path",{"d":"M7.6 7.68C7.6 8.62 8.09 9.2 8.88 9.2C8.09 9.2 7.6 9.78 7.6 10.72C7.6 9.78 7.11 9.2 6.32 9.2C7.11 9.2 7.6 8.62 7.6 7.68Z"},3,"white"]]},{"name":"help-circle","category":"status","tags":["question","faq","support"],"lucide":["CircleHelp","HelpCircle"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"lilac"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"lilac2"],["path",{"d":"M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.2"}],["path",{"d":"M12 17h.01"}]]},{"name":"highlighter","category":"editing","tags":["marker","mark","text"],"lucide":["Highlighter"],"nodes":[["path",{"d":"m8.5 11.5 4 4 7.6-7.6a2.8 2.8 0 0 0-4-4Z"},1,"sun"],["path",{"d":"m8.5 11.5-2 2 4 4 2-2"},1,"ice"],["path",{"d":"M6.5 13.5 3 17h4.5l1-1"},1,"sun"]]},{"name":"history","category":"arrows","tags":["recent","past","time"],"lucide":["History"],"nodes":[["path",{"d":"M5.07 8a8 8 0 1 1 0 8"}],["path",{"d":"M4 4.14 5.07 8l3.86-1.04"}],["path",{"d":"M12 8v4l3 2"}]]},{"name":"home","category":"interface","tags":["house","main","หน้าแรก"],"aliases":["house"],"lucide":["Home","House"],"nodes":[["path",{"d":"M3.5 10.5 12 3.5l8.5 7V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"},1,"sun"],["path",{"d":"M12 3.5l8.5 7V19a2 2 0 0 1-2 2H12Z"},3,"sun2"],["path",{"d":"M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21"},1,"sky"]]},{"name":"hospital","category":"places","tags":["medical","health","clinic"],"lucide":["Hospital"],"nodes":[["rect",{"x":"4","y":"3","width":"16","height":"18","rx":"3"},1,"ice"],["path",{"d":"M12 7v6"}],["path",{"d":"M9 10h6"}],["path",{"d":"M10 21v-3.5a2 2 0 0 1 4 0V21"},1,"sky"]]},{"name":"hourglass","category":"time","tags":["waiting","time left","countdown"],"lucide":["Hourglass"],"nodes":[["path",{"d":"M8 3h8v3a4 4 0 0 1-1.6 3.2L12 12l2.4 2.8A4 4 0 0 1 16 18v3H8v-3a4 4 0 0 1 1.6-3.2L12 12 9.6 9.2A4 4 0 0 1 8 6Z"},3,"ice"],["path",{"d":"M6.5 3h11"}],["path",{"d":"M6.5 21h11"}],["path",{"d":"M8 3v3a4 4 0 0 0 1.6 3.2L12 12l-2.4 2.8A4 4 0 0 0 8 18v3"}],["path",{"d":"M16 3v3a4 4 0 0 1-1.6 3.2L12 12l2.4 2.8A4 4 0 0 1 16 18v3"}],["path",{"d":"M9.2 20.2c.3-1.8 1.4-3 2.8-3.6 1.4.6 2.5 1.8 2.8 3.6Z"},2,"sun"]]},{"name":"image","category":"media","tags":["photo","picture","poster"],"lucide":["Image","ImageIcon"],"nodes":[["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"4"},1,"sky"],["circle",{"cx":"9","cy":"8.5","r":"2"},1,"sun"],["path",{"d":"m3.6 17.4 4.8-4.8a1.6 1.6 0 0 1 2.2 0l7.3 7.3"}],["path",{"d":"m14.6 16.4 1.6-1.6a1.6 1.6 0 0 1 2.2 0l2.4 2.4"}]]},{"name":"image-plus","category":"media","tags":["add photo","upload image"],"lucide":["ImagePlus"],"nodes":[["path",{"d":"M21 12v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h5"},1,"sky"],["circle",{"cx":"8.5","cy":"8.5","r":"2"},1,"sun"],["path",{"d":"m3.6 17.4 4.8-4.8a1.6 1.6 0 0 1 2.2 0l7.3 7.3"}],["path",{"d":"m14.6 16.4 1.6-1.6a1.6 1.6 0 0 1 2.2 0l2.4 2.4"}],["path",{"d":"M18.5 2.5v6"}],["path",{"d":"M15.5 5.5h6"}]]},{"name":"inbox","category":"communication","tags":["tray","messages","submissions"],"lucide":["Inbox"],"nodes":[["path",{"d":"M5.6 5.7A2 2 0 0 1 7.4 4.5h9.2a2 2 0 0 1 1.8 1.2L21 13.5V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18v-4.5Z"},1,"ice"],["path",{"d":"M3 13.5h5l1.5 2.5h5l1.5-2.5h5V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18Z"},3,"sky"],["path",{"d":"M3 13.5h5l1.5 2.5h5l1.5-2.5h5"}]]},{"name":"info","category":"status","tags":["information","about","help"],"lucide":["Info"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sky"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sky2"],["path",{"d":"M12 11v5.5"}],["path",{"d":"M12 7.5h.01"}]]},{"name":"key","category":"interface","tags":["password","access"],"lucide":["Key","KeyRound"],"nodes":[["circle",{"cx":"8","cy":"15.5","r":"4.5"},1,"sun"],["path",{"d":"m11.2 12.3 8.3-8.3"}],["path",{"d":"m16.5 7 2.5 2.5"}],["path",{"d":"m14.3 9.2 1.6 1.6"}]]},{"name":"keyboard","category":"devices","tags":["type","shortcut","input"],"lucide":["Keyboard"],"nodes":[["rect",{"x":"2.5","y":"5","width":"19","height":"14","rx":"3"},1,"ice"],["path",{"d":"M6.5 9.5h.01"}],["path",{"d":"M10 9.5h.01"}],["path",{"d":"M14 9.5h.01"}],["path",{"d":"M17.5 9.5h.01"}],["path",{"d":"M6.5 12.5h.01"}],["path",{"d":"M10 12.5h.01"}],["path",{"d":"M14 12.5h.01"}],["path",{"d":"M17.5 12.5h.01"}],["path",{"d":"M8 15.5h8"}]]},{"name":"languages","category":"communication","tags":["translate","thai","english","ภาษา"],"lucide":["Languages"],"nodes":[["path",{"d":"M3.5 5.5h8"}],["path",{"d":"M7.5 3.5v2"}],["path",{"d":"M10 5.5c-.8 3.5-3 6.2-6 7.5"}],["path",{"d":"M5.8 8.6c1 1.5 2.4 2.7 4.4 3.4"}],["path",{"d":"m12 20.5 4-9 4 9"}],["path",{"d":"M13.3 17.5h5.4"}]]},{"name":"laptop","category":"devices","tags":["computer","online","coding"],"lucide":["Laptop"],"nodes":[["rect",{"x":"4","y":"4.5","width":"16","height":"11","rx":"2.5"},1,"sky"],["path",{"d":"M2.5 19.5h19"}]]},{"name":"layers","category":"interface","tags":["stack","levels"],"lucide":["Layers"],"nodes":[["path",{"d":"M12 3 3 7.5l9 4.5 9-4.5Z"},1,"sky"],["path",{"d":"m3 12 9 4.5 9-4.5"}],["path",{"d":"m3 16.5 9 4.5 9-4.5"}]]},{"name":"layout-dashboard","category":"interface","tags":["dashboard","panels"],"lucide":["LayoutDashboard"],"nodes":[["rect",{"x":"3","y":"3","width":"8","height":"10","rx":"2.5"},1,"sky"],["rect",{"x":"13","y":"3","width":"8","height":"6","rx":"2.5"},1,"sun"],["rect",{"x":"13","y":"11","width":"8","height":"10","rx":"2.5"},1,"mint"],["rect",{"x":"3","y":"15","width":"8","height":"6","rx":"2.5"},1,"rose"]]},{"name":"layout-grid","category":"interface","tags":["grid","tiles","apps"],"lucide":["LayoutGrid"],"nodes":[["rect",{"x":"3","y":"3","width":"8","height":"8","rx":"2.5"},1,"sky"],["rect",{"x":"13","y":"3","width":"8","height":"8","rx":"2.5"},1,"sun"],["rect",{"x":"3","y":"13","width":"8","height":"8","rx":"2.5"},1,"rose"],["rect",{"x":"13","y":"13","width":"8","height":"8","rx":"2.5"},1,"mint"]]},{"name":"leaf","category":"nature","tags":["environment","eco","green"],"lucide":["Leaf"],"nodes":[["path",{"d":"M5 19c0-8.5 5.5-14 15-14.5C20 13.5 14 19 5 19Z"},1,"mint"],["path",{"d":"M5 19c3-4 6-6.5 9.5-8.5"}],["path",{"d":"m3.5 20.5 1.5-1.5"}]]},{"name":"lightbulb","category":"nature","tags":["idea","tip","insight"],"lucide":["Lightbulb"],"nodes":[["path",{"d":"M9 17.5v-1.3c0-1-.5-1.8-1.2-2.4A6 6 0 1 1 16.2 13.8c-.7.6-1.2 1.4-1.2 2.4v1.3Z"},1,"sun"],["path",{"d":"M9.6 6.785C9.6 7.79 10.12 8.4 10.96 8.4C10.12 8.4 9.6 9.01 9.6 10.02C9.6 9.01 9.08 8.4 8.24 8.4C9.08 8.4 9.6 7.79 9.6 6.79Z"},3,"white"],["path",{"d":"M10 20.5h4"}]]},{"name":"link","category":"interface","tags":["url","chain","hyperlink"],"lucide":["Link","Link2"],"nodes":[["path",{"d":"M10 13.5a4.5 4.5 0 0 0 6.4.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.5 1.5"}],["path",{"d":"M14 10.5a4.5 4.5 0 0 0-6.4-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.5-1.5"}]]},{"name":"list","category":"interface","tags":["items","bullets"],"lucide":["List"],"nodes":[["path",{"d":"M9 6h11"}],["path",{"d":"M9 12h11"}],["path",{"d":"M9 18h11"}],["path",{"d":"M4.5 6h.01"}],["path",{"d":"M4.5 12h.01"}],["path",{"d":"M4.5 18h.01"}]]},{"name":"list-checks","category":"interface","tags":["todo","tasks","checklist"],"lucide":["ListChecks","ListTodo"],"nodes":[["path",{"d":"m3.5 6.5 1.7 1.7 3.3-3.3"}],["path",{"d":"m3.5 15.5 1.7 1.7 3.3-3.3"}],["path",{"d":"M12 7h8.5"}],["path",{"d":"M12 16h8.5"}]]},{"name":"list-plus","category":"interface","tags":["add item","queue"],"lucide":["ListPlus"],"nodes":[["path",{"d":"M4 6h12"}],["path",{"d":"M4 12h12"}],["path",{"d":"M4 18h7"}],["path",{"d":"M18 15v6"}],["path",{"d":"M15 18h6"}]]},{"name":"loader","category":"interface","tags":["spinner","loading","wait"],"aliases":["spinner"],"lucide":["Loader2","Loader","LoaderCircle"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9","opacity":".2"}],["path",{"d":"M21 12a9 9 0 0 0-9-9"}]]},{"name":"lock","category":"interface","tags":["secure","private","password"],"lucide":["Lock","LockKeyhole"],"nodes":[["rect",{"x":"4.5","y":"10","width":"15","height":"11","rx":"3.5"},1,"sun"],["path",{"d":"M12 10h4a3.5 3.5 0 0 1 3.5 3.5v4A3.5 3.5 0 0 1 16 21h-4Z"},3,"sun2"],["path",{"d":"M8 10V7a4 4 0 0 1 8 0v3"}],["path",{"d":"M12 14.5v2"}]]},{"name":"log-in","category":"interface","tags":["sign in","enter"],"lucide":["LogIn"],"nodes":[["path",{"d":"M14 3.5h3.5a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H14"}],["path",{"d":"M3.5 12H14"}],["path",{"d":"m10 8 4 4-4 4"}]]},{"name":"log-out","category":"interface","tags":["sign out","exit"],"lucide":["LogOut"],"nodes":[["path",{"d":"M10 3.5H6.5a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3H10"}],["path",{"d":"M9 12h11.5"}],["path",{"d":"m16.5 8 4 4-4 4"}]]},{"name":"mail","category":"communication","tags":["email","inbox","contact"],"lucide":["Mail"],"nodes":[["rect",{"x":"3","y":"5","width":"18","height":"14","rx":"3.5"},1,"ice"],["path",{"d":"M3.6 6.9 12 13.5l8.4-6.6A3.5 3.5 0 0 0 17.5 5h-11a3.5 3.5 0 0 0-2.9 1.9Z"},3,"sky"],["path",{"d":"m4 8 8 5.5L20 8"}]]},{"name":"map-pin","category":"places","tags":["location","venue","address","สถานที่"],"lucide":["MapPin"],"nodes":[["path",{"d":"M12 21s6.5-5.6 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 15.4 12 21 12 21Z"},1,"rose"],["path",{"d":"M12 3a6.5 6.5 0 0 1 6.5 6.5c0 5.9-6.5 11.5-6.5 11.5Z"},3,"rose2"],["circle",{"cx":"12","cy":"9.5","r":"2.5"},1,"white"]]},{"name":"maximize","category":"arrows","tags":["fullscreen","expand"],"lucide":["Maximize2"],"nodes":[["path",{"d":"M14.5 3.5h6v6"}],["path",{"d":"M9.5 20.5h-6v-6"}],["path",{"d":"M20.5 3.5 14 10"}],["path",{"d":"M3.5 20.5 10 14"}]]},{"name":"medal","category":"education","tags":["first place","prize","winner"],"lucide":["Medal"],"nodes":[["path",{"d":"M7 3h10l-3.4 6.6h-3.2Z"},1,"sky"],["circle",{"cx":"12","cy":"15","r":"5.8"},1,"sun"],["path",{"d":"M12 9.2a5.8 5.8 0 0 1 0 11.6Z"},3,"sun2"],["path",{"d":"M10.9 13.6 12 12.8v4.7"}]]},{"name":"megaphone","category":"communication","tags":["announce","promote","advertise","ประกาศ"],"lucide":["Megaphone"],"nodes":[["path",{"d":"M3.5 10a2 2 0 0 1 2-2H8l7.5-4v15L8 15H5.5a2 2 0 0 1-2-2Z"},1,"flare"],["path",{"d":"M7 15l1.3 4.6a1.4 1.4 0 0 0 2.7-.7L10 15.5"},1,"ice"],["path",{"d":"M18.8 8.2a5 5 0 0 1 0 7.1"}]]},{"name":"menu","category":"interface","tags":["hamburger","navigation"],"lucide":["Menu"],"nodes":[["path",{"d":"M4 6.5h16"}],["path",{"d":"M4 12h16"}],["path",{"d":"M4 17.5h10"}]]},{"name":"message-circle","category":"communication","tags":["chat","comment","reply"],"lucide":["MessageCircle"],"nodes":[["path",{"d":"M7.6 19.3A8.5 8.5 0 1 0 4.7 16.4L3.5 20.5Z"},1,"sky"]]},{"name":"message-square","category":"communication","tags":["chat","comment"],"lucide":["MessageSquare"],"nodes":[["path",{"d":"M4 6.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3.5Z"},1,"sky"]]},{"name":"message-square-plus","category":"communication","tags":["new message","feedback"],"lucide":["MessageSquarePlus"],"nodes":[["path",{"d":"M4 6.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3.5Z"},1,"sky"],["path",{"d":"M12 7.5v6"}],["path",{"d":"M9 10.5h6"}]]},{"name":"message-square-text","category":"communication","tags":["note","review"],"lucide":["MessageSquareText"],"nodes":[["path",{"d":"M4 6.5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-5 3.5Z"},1,"sky"],["path",{"d":"M8 8.5h8"}],["path",{"d":"M8 12.5h5"}]]},{"name":"messages","category":"communication","tags":["chat","conversation","community"],"lucide":["MessagesSquare"],"nodes":[["path",{"d":"M15 9V5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5V14l3-3h3V9Z"},3,"sky"],["path",{"d":"M15 7V5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5V14l3-3h2"}],["path",{"d":"M9 11.5A2.5 2.5 0 0 1 11.5 9h7a2.5 2.5 0 0 1 2.5 2.5V21l-3-3h-6.5A2.5 2.5 0 0 1 9 15.5Z"},1,"lilac"]]},{"name":"mic","category":"media","tags":["microphone","audio","speak"],"lucide":["Mic"],"nodes":[["rect",{"x":"9","y":"3","width":"6","height":"11","rx":"3"},1,"lilac"],["path",{"d":"M5.5 11a6.5 6.5 0 0 0 13 0"}],["path",{"d":"M12 17.5V21"}]]},{"name":"microscope","category":"education","tags":["science","biology","lab"],"lucide":["Microscope"],"nodes":[["path",{"d":"M8.2 4.6 11 3.2l4 7.6-2.8 1.5Z"},1,"sky"],["path",{"d":"M5 21h14"}],["path",{"d":"M15.5 21a6 6 0 0 0-1.2-9.3"}],["path",{"d":"M7.5 17.5h5.5"}],["path",{"d":"M10.4 12.3 9 13"}]]},{"name":"minimize","category":"arrows","tags":["exit fullscreen","collapse"],"lucide":["Minimize2"],"nodes":[["path",{"d":"M4 14h6v6"}],["path",{"d":"M20 10h-6V4"}],["path",{"d":"m14 10 6.5-6.5"}],["path",{"d":"M3.5 20.5 10 14"}]]},{"name":"minus","category":"interface","tags":["remove","subtract"],"lucide":["Minus"],"nodes":[["path",{"d":"M5 12h14"}]]},{"name":"monitor","category":"devices","tags":["desktop","screen","online"],"lucide":["Monitor"],"nodes":[["rect",{"x":"2.5","y":"3.5","width":"19","height":"13","rx":"3"},1,"sky"],["path",{"d":"M5.5 13.5 13 6"},3,"white"],["path",{"d":"M12 16.5v4"}],["path",{"d":"M8 20.5h8"}]]},{"name":"monitor-smartphone","category":"devices","tags":["responsive","devices","mobile and desktop"],"lucide":["MonitorSmartphone"],"nodes":[["path",{"d":"M18 8V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 2 6v7a2.5 2.5 0 0 0 2.5 2.5H12"},1,"sky"],["path",{"d":"M9 15.5v4"}],["path",{"d":"M6.5 19.5h5"}],["rect",{"x":"14.5","y":"10","width":"7","height":"11","rx":"2"},1,"ice"]]},{"name":"moon","category":"nature","tags":["dark mode","night"],"lucide":["Moon"],"nodes":[["path",{"d":"M20 14.5A8.5 8.5 0 1 1 9.5 4a7.5 7.5 0 0 0 10.5 10.5Z"},1,"sun"]]},{"name":"more-horizontal","category":"interface","tags":["ellipsis","options"],"lucide":["MoreHorizontal"],"nodes":[["circle",{"cx":"5","cy":"12","r":"1"}],["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"19","cy":"12","r":"1"}]]},{"name":"more-vertical","category":"interface","tags":["kebab","options"],"lucide":["MoreVertical"],"nodes":[["circle",{"cx":"12","cy":"5","r":"1"}],["circle",{"cx":"12","cy":"12","r":"1"}],["circle",{"cx":"12","cy":"19","r":"1"}]]},{"name":"move","category":"arrows","tags":["drag","pan"],"lucide":["Move"],"nodes":[["path",{"d":"M12 3v18"}],["path",{"d":"M3 12h18"}],["path",{"d":"m9 6 3-3 3 3"}],["path",{"d":"m9 18 3 3 3-3"}],["path",{"d":"m6 9-3 3 3 3"}],["path",{"d":"m18 9 3 3-3 3"}]]},{"name":"music","category":"media","tags":["song","audio","band"],"lucide":["Music"],"nodes":[["path",{"d":"M9 18V5.5l11-2V16"}],["circle",{"cx":"6.5","cy":"18","r":"2.5"},1,"lilac"],["circle",{"cx":"17.5","cy":"16","r":"2.5"},1,"lilac"]]},{"name":"news","category":"category","tags":["newspaper","articles","ข่าว"],"aliases":["newspaper"],"lucide":["Newspaper"],"nodes":[["path",{"d":"M5 20a2 2 0 0 1-2-2v-8.5A1.5 1.5 0 0 1 4.5 8H7v10a2 2 0 0 1-2 2Z"},3,"ice2"],["path",{"d":"M5 20a2 2 0 0 0 2-2V5.5A1.5 1.5 0 0 1 8.5 4h11A1.5 1.5 0 0 1 21 5.5V17a3 3 0 0 1-3 3Z"},1,"ice"],["path",{"d":"M5 20a2 2 0 0 1-2-2v-8.5A1.5 1.5 0 0 1 4.5 8H7"}],["rect",{"x":"10.5","y":"7.5","width":"7","height":"4","rx":"1"},1,"sky"],["path",{"d":"M10.5 14.5h7"}],["path",{"d":"M10.5 17h4.5"}]]},{"name":"palette","category":"editing","tags":["color","theme","design","art"],"lucide":["Palette"],"nodes":[["path",{"d":"M12 3a9 9 0 0 0 0 18c1.2 0 2-.8 2-1.9 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2A4.8 4.8 0 0 0 21 9.8C21 6 17 3 12 3Z"},1,"cream"],["circle",{"cx":"7.5","cy":"11","r":"1.8"},3,"rose"],["circle",{"cx":"10","cy":"7.5","r":"1.8"},3,"sun"],["circle",{"cx":"14.5","cy":"7.5","r":"1.8"},3,"sky"],["circle",{"cx":"17","cy":"11","r":"1.8"},3,"mint"],["path",{"d":"M7.5 11h.01"},5,""],["path",{"d":"M10 7.5h.01"},5,""],["path",{"d":"M14.5 7.5h.01"},5,""],["path",{"d":"M17 11h.01"},5,""]]},{"name":"pause","category":"media","tags":["stop","hold"],"lucide":["Pause"],"nodes":[["rect",{"x":"6","y":"4.5","width":"4","height":"15","rx":"1.5"},1,"sky"],["rect",{"x":"14","y":"4.5","width":"4","height":"15","rx":"1.5"},1,"sky"]]},{"name":"pen-tool","category":"editing","tags":["design","vector","nib"],"lucide":["PenTool"],"nodes":[["path",{"d":"M8.5 5h7l3 5L12 21 5.5 10Z"},1,"sun"],["path",{"d":"M12 14.2V21"}],["circle",{"cx":"12","cy":"12.2","r":"1.8"}],["path",{"d":"M9.5 3h5"}]]},{"name":"pencil","category":"editing","tags":["edit","write"],"lucide":["Pencil"],"nodes":[["path",{"d":"M15.6 4.4a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8.5 19.5 4 20l.5-4.5Z"},1,"sun"],["path",{"d":"M4.5 15.5l4 4L4 20Z"},3,"cream"],["path",{"d":"m14 6 4 4"}]]},{"name":"pencil-line","category":"editing","tags":["edit","write","note"],"lucide":["PenLine","PencilLine","NotebookPen"],"nodes":[["path",{"d":"M14.6 4.4a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8.5 18.5 4 19l.5-4.5Z"},1,"sun"],["path",{"d":"M4.5 14.5l4 4L4 19Z"},3,"cream"],["path",{"d":"m13 6 4 4"}],["path",{"d":"M13 21h7.5"}]]},{"name":"phone","category":"communication","tags":["call","contact","telephone"],"lucide":["Phone"],"nodes":[["path",{"d":"M6.5 4.5h3l1.5 4.5-2 1.3a11 11 0 0 0 5.2 5.2l1.3-2 4.5 1.5v3a2 2 0 0 1-2 2A13.5 13.5 0 0 1 4.5 6.5a2 2 0 0 1 2-2Z"},1,"mint"]]},{"name":"pill","category":"objects","tags":["medicine","pharmacy","health"],"lucide":["Pill"],"nodes":[["path",{"d":"m10.2 20.3 10.1-10.1a4.7 4.7 0 0 0-6.6-6.6L3.6 13.7a4.7 4.7 0 0 0 6.6 6.6Z"},1,"rose"],["path",{"d":"M8.65 8.65 13.7 3.6a4.7 4.7 0 0 1 6.6 6.6l-5.05 5.05Z"},3,"white"],["path",{"d":"m8.6 8.6 6.8 6.8"}]]},{"name":"plane","category":"places","tags":["travel","exchange","abroad","flight"],"lucide":["Plane"],"nodes":[["path",{"d":"M12 2.5a1.8 1.8 0 0 1 1.8 1.8v5.2l7.2 4.2v2l-7.2-2.2v4.1l2.2 1.6v1.7l-4-1-4 1v-1.7l2.2-1.6v-4.1L3 15.7v-2l7.2-4.2V4.3A1.8 1.8 0 0 1 12 2.5Z","transform":"rotate(45 12 12)"},1,"sky"]]},{"name":"play","category":"media","tags":["start","video"],"lucide":["Play"],"nodes":[["path",{"d":"M7 5.2a1.2 1.2 0 0 1 1.8-1l10.5 6.8a1.2 1.2 0 0 1 0 2L8.8 19.8A1.2 1.2 0 0 1 7 18.8Z"},1,"mint"]]},{"name":"plus","category":"interface","tags":["add","new","create"],"lucide":["Plus"],"nodes":[["path",{"d":"M12 5v14"}],["path",{"d":"M5 12h14"}]]},{"name":"plus-circle","category":"status","tags":["add","create"],"lucide":["PlusCircle","CirclePlus"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sky"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sky2"],["path",{"d":"M12 8v8"}],["path",{"d":"M8 12h8"}]]},{"name":"portfolio","category":"brand","tags":["folder","documents","resume","พอร์ต"],"nodes":[["rect",{"x":"9","y":"3","width":"9.5","height":"10","rx":"2","transform":"rotate(12 13.75 8)"},4,"sky"],["path",{"d":"M6 10V5a2 2 0 0 1 2-2h6l3 3v6"},1,"ice"],["path",{"d":"M9 6.8h4"}],["path",{"d":"M3 12.5A2.5 2.5 0 0 1 5.5 10h2.7a1.6 1.6 0 0 1 1.3.7l1 1.3h8a2.5 2.5 0 0 1 2.5 2.5V18a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18Z"},1,"sun"]]},{"name":"pulse","category":"status","tags":["activity","heartbeat","health"],"lucide":["Activity"],"nodes":[["path",{"d":"M3 12h3.5l2.5-7 5 14 2.5-7H21"}]]},{"name":"qr-code","category":"interface","tags":["scan","code"],"lucide":["QrCode"],"nodes":[["rect",{"x":"3.5","y":"3.5","width":"6.5","height":"6.5","rx":"1.5"},1,"ice"],["rect",{"x":"14","y":"3.5","width":"6.5","height":"6.5","rx":"1.5"},1,"ice"],["rect",{"x":"3.5","y":"14","width":"6.5","height":"6.5","rx":"1.5"},1,"ice"],["path",{"d":"M14 14h2.5v2.5"}],["path",{"d":"M20.5 14v.01"}],["path",{"d":"M14 20.5h.01"}],["path",{"d":"M17.5 20.5h3v-3"}]]},{"name":"quote","category":"communication","tags":["citation","testimonial","review"],"lucide":["Quote"],"nodes":[["rect",{"x":"3.5","y":"11","width":"7","height":"7","rx":"2.5"},1,"lilac"],["path",{"d":"M3.5 13.5V10a4.5 4.5 0 0 1 4-4.5"}],["rect",{"x":"13.5","y":"11","width":"7","height":"7","rx":"2.5"},1,"lilac"],["path",{"d":"M13.5 13.5V10a4.5 4.5 0 0 1 4-4.5"}]]},{"name":"refresh","category":"arrows","tags":["reload","sync","update"],"lucide":["RefreshCw"],"nodes":[["path",{"d":"M4 12a8 8 0 0 1 14.93-4"}],["path",{"d":"m20 4-1.07 4-3.86-1.04"}],["path",{"d":"M20 12a8 8 0 0 1-14.93 4"}],["path",{"d":"m4 20 1.07-4 3.86 1.04"}]]},{"name":"rocket","category":"nature","tags":["launch","start","boost"],"lucide":["Rocket"],"nodes":[["path",{"d":"M8.5 11.5 4.5 11l3-4h4.3"},1,"rose"],["path",{"d":"m12.5 15.5.5 4 4-3v-4.3"},1,"rose"],["path",{"d":"M9 15c-1.8.3-3.2 1.8-3.5 4.5 2.7-.3 4.2-1.7 4.5-3.5"},1,"sun"],["path",{"d":"M12.5 15.5 8.5 11.5C10 7 13.5 3.8 20.5 3.5c-.3 7-3.5 10.5-8 12Z"},1,"ice"],["circle",{"cx":"15.5","cy":"8.5","r":"1.6"},1,"sky"]]},{"name":"rotate-ccw","category":"arrows","tags":["reset","undo","restart"],"lucide":["RotateCcw"],"nodes":[["path",{"d":"M5.07 8a8 8 0 1 1 0 8"}],["path",{"d":"M4 4.14 5.07 8l3.86-1.04"}]]},{"name":"rotate-cw","category":"arrows","tags":["redo","rotate"],"lucide":["RotateCw"],"nodes":[["path",{"d":"M18.93 8a8 8 0 1 0 0 8"}],["path",{"d":"M20 4.14 18.93 8l-3.86-1.04"}]]},{"name":"route","category":"places","tags":["path","journey","roadmap"],"lucide":["Route"],"nodes":[["circle",{"cx":"6","cy":"18.5","r":"2.5"},1,"rose"],["circle",{"cx":"18","cy":"5.5","r":"2.5"},1,"mint"],["path",{"d":"M9 18.5h7.5a3.25 3.25 0 0 0 0-6.5h-9a3.25 3.25 0 0 1 0-6.5H15"}]]},{"name":"rss","category":"communication","tags":["feed","subscribe"],"lucide":["Rss"],"nodes":[["path",{"d":"M4.5 11a8.5 8.5 0 0 1 8.5 8.5"}],["path",{"d":"M4.5 4.5a15 15 0 0 1 15 15"}],["path",{"d":"M5.5 18.5h.01"}]]},{"name":"save","category":"interface","tags":["floppy","store"],"lucide":["Save"],"nodes":[["path",{"d":"M16 3H6.5A3.5 3.5 0 0 0 3 6.5v11A3.5 3.5 0 0 0 6.5 21h11a3.5 3.5 0 0 0 3.5-3.5V8Z"},1,"sky"],["path",{"d":"M7.5 3v4.5h7V3"},1,"ice"],["path",{"d":"M7 21v-5.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1V21"},1,"white"]]},{"name":"scale","category":"objects","tags":["law","justice","balance","policy"],"lucide":["Scale"],"nodes":[["path",{"d":"M12 3v17.5"}],["path",{"d":"M7 20.5h10"}],["path",{"d":"M5 6.5h14"}],["path",{"d":"M5 6.5 2.5 13a2.5 2.5 0 0 0 5 0Z"},1,"sun"],["path",{"d":"m19 6.5-2.5 6.5a2.5 2.5 0 0 0 5 0Z"},1,"sun"]]},{"name":"scan-line","category":"interface","tags":["scan","qr","camera"],"lucide":["ScanLine"],"nodes":[["path",{"d":"M3.5 8V6.5a3 3 0 0 1 3-3H8"}],["path",{"d":"M16 3.5h1.5a3 3 0 0 1 3 3V8"}],["path",{"d":"M20.5 16v1.5a3 3 0 0 1-3 3H16"}],["path",{"d":"M8 20.5H6.5a3 3 0 0 1-3-3V16"}],["path",{"d":"M7.5 12h9"}]]},{"name":"school","category":"category","tags":["building","open house","โรงเรียน"],"lucide":["School"],"nodes":[["path",{"d":"M8 21V9.5l4-3.5 4 3.5V21"},1,"sun"],["path",{"d":"M3 21v-7a1.5 1.5 0 0 1 1.5-1.5H8V21Z"},3,"ice"],["path",{"d":"M21 21v-7a1.5 1.5 0 0 0-1.5-1.5H16V21Z"},3,"ice"],["path",{"d":"M8 12.5H4.5A1.5 1.5 0 0 0 3 14v7"}],["path",{"d":"M16 12.5h3.5A1.5 1.5 0 0 1 21 14v7"}],["path",{"d":"M2.5 21h19"}],["path",{"d":"M10.5 21v-3a1.5 1.5 0 0 1 3 0v3Z"},3,"sky"],["path",{"d":"M10.5 21v-3a1.5 1.5 0 0 1 3 0v3"}],["circle",{"cx":"12","cy":"11.5","r":"1.5"},1,"white"],["path",{"d":"M12 2.5l2.8 1.2L12 5Z"},3,"rose"],["path",{"d":"M12 6V2.5l2.8 1.2L12 5"}]]},{"name":"search","category":"interface","tags":["find","magnifier","ค้นหา"],"lucide":["Search"],"nodes":[["circle",{"cx":"10.5","cy":"10.5","r":"6.5"},1,"ice"],["path",{"d":"M6.3 10a4.2 4.2 0 0 1 3.7-3.7v1.6a2.6 2.6 0 0 0-2.1 2.1Z"},3,"white"],["path",{"d":"m20 20-4.9-4.9"}]]},{"name":"send","category":"communication","tags":["submit","paper plane","message"],"lucide":["Send"],"nodes":[["path",{"d":"M20.5 3.5 3.8 9.9a.6.6 0 0 0 0 1.1l6.9 2.4 2.4 6.9a.6.6 0 0 0 1.1 0Z"},1,"sky"],["path",{"d":"m10.7 13.4 2.4 6.9a.6.6 0 0 0 1.1 0L20.5 3.5Z"},3,"sky2"],["path",{"d":"m10.7 13.3 4.6-4.6"}]]},{"name":"settings","category":"interface","tags":["gear","cog","preferences"],"aliases":["gear"],"lucide":["Settings","Cog"],"nodes":[["path",{"d":"M10.52 5.57L10.72 2.89A9.2 9.2 0 0 1 13.28 2.89L13.48 5.57A6.6 6.6 0 0 1 15.5 6.4L17.54 4.65A9.2 9.2 0 0 1 19.35 6.46L17.6 8.5A6.6 6.6 0 0 1 18.43 10.52L21.11 10.72A9.2 9.2 0 0 1 21.11 13.28L18.43 13.48A6.6 6.6 0 0 1 17.6 15.5L19.35 17.54A9.2 9.2 0 0 1 17.54 19.35L15.5 17.6A6.6 6.6 0 0 1 13.48 18.43L13.28 21.11A9.2 9.2 0 0 1 10.72 21.11L10.52 18.43A6.6 6.6 0 0 1 8.5 17.6L6.46 19.35A9.2 9.2 0 0 1 4.65 17.54L6.4 15.5A6.6 6.6 0 0 1 5.57 13.48L2.89 13.28A9.2 9.2 0 0 1 2.89 10.72L5.57 10.52A6.6 6.6 0 0 1 6.4 8.5L4.65 6.46A9.2 9.2 0 0 1 6.46 4.65L8.5 6.4A6.6 6.6 0 0 1 10.52 5.57Z"},1,"sky"],["circle",{"cx":"12","cy":"12","r":"2.8"},1,"white"]]},{"name":"shapes","category":"editing","tags":["design","geometry","art"],"lucide":["Shapes"],"nodes":[["path",{"d":"M12 3 7.5 10.5h9Z"},1,"sun"],["rect",{"x":"3","y":"13.5","width":"7.5","height":"7.5","rx":"2"},1,"sky"],["circle",{"cx":"17.2","cy":"17.2","r":"3.8"},1,"rose"]]},{"name":"share","category":"interface","tags":["send","network","แชร์"],"lucide":["Share2","Share"],"nodes":[["circle",{"cx":"18","cy":"5.5","r":"2.5"},1,"sky"],["circle",{"cx":"6","cy":"12","r":"2.5"},1,"rose"],["circle",{"cx":"18","cy":"18.5","r":"2.5"},1,"mint"],["path",{"d":"m8.2 10.8 7.6-4.1"}],["path",{"d":"m8.2 13.2 7.6 4.1"}]]},{"name":"shield","category":"status","tags":["security","protection","privacy"],"lucide":["Shield"],"nodes":[["path",{"d":"M12 21s7.5-3.2 7.5-9.4V6L12 3 4.5 6v5.6C4.5 17.8 12 21 12 21Z"},1,"sky"],["path",{"d":"M12 3l7.5 3v5.6c0 6.2-7.5 9.4-7.5 9.4Z"},3,"sky2"]]},{"name":"shield-alert","category":"status","tags":["risk","warning","unsafe"],"lucide":["ShieldAlert"],"nodes":[["path",{"d":"M12 21s7.5-3.2 7.5-9.4V6L12 3 4.5 6v5.6C4.5 17.8 12 21 12 21Z"},1,"sun"],["path",{"d":"M12 3l7.5 3v5.6c0 6.2-7.5 9.4-7.5 9.4Z"},3,"sun2"],["path",{"d":"M12 8v4"}],["path",{"d":"M12 15.5h.01"}]]},{"name":"shield-check","category":"status","tags":["verified","safe","trusted","ตรวจสอบแล้ว"],"lucide":["ShieldCheck"],"nodes":[["path",{"d":"M12 21s7.5-3.2 7.5-9.4V6L12 3 4.5 6v5.6C4.5 17.8 12 21 12 21Z"},1,"mint"],["path",{"d":"M12 3l7.5 3v5.6c0 6.2-7.5 9.4-7.5 9.4Z"},3,"mint2"],["path",{"d":"m8.8 12 2.2 2.2 4.4-4.4"}]]},{"name":"shield-question","category":"status","tags":["unverified","unknown"],"lucide":["ShieldQuestion"],"nodes":[["path",{"d":"M12 21s7.5-3.2 7.5-9.4V6L12 3 4.5 6v5.6C4.5 17.8 12 21 12 21Z"},1,"lilac"],["path",{"d":"M12 3l7.5 3v5.6c0 6.2-7.5 9.4-7.5 9.4Z"},3,"lilac2"],["path",{"d":"M10 9.5a2 2 0 1 1 2.8 1.8c-.5.2-.8.6-.8 1.2"}],["path",{"d":"M12 15.5h.01"}]]},{"name":"shopping-bag","category":"objects","tags":["shop","store","merch"],"lucide":["ShoppingBag"],"nodes":[["path",{"d":"M5.5 7.5h13l1 11.2a2.5 2.5 0 0 1-2.5 2.8H7a2.5 2.5 0 0 1-2.5-2.8Z"},1,"rose"],["path",{"d":"M9 10V6.5a3 3 0 0 1 6 0V10"}]]},{"name":"sigma","category":"objects","tags":["math","sum","formula"],"lucide":["Sigma"],"nodes":[["path",{"d":"M18 6.5V5H6l6 7-6 7h12v-1.5"}]]},{"name":"skip-forward","category":"media","tags":["next","skip"],"lucide":["SkipForward"],"nodes":[["path",{"d":"M5 5.8a1 1 0 0 1 1.5-.9l9.5 6.2a1 1 0 0 1 0 1.7l-9.5 6.3a1 1 0 0 1-1.5-.9Z"},1,"sky"],["path",{"d":"M19.5 5v14"}]]},{"name":"sliders","category":"interface","tags":["filters","settings","adjust"],"lucide":["SlidersHorizontal","Settings2"],"nodes":[["path",{"d":"M3.5 7H11"}],["path",{"d":"M18 7h2.5"}],["path",{"d":"M3.5 17H6"}],["path",{"d":"M13 17h7.5"}],["circle",{"cx":"14.5","cy":"7","r":"3"},1,"sky"],["circle",{"cx":"9.5","cy":"17","r":"3"},1,"rose"]]},{"name":"smartphone","category":"devices","tags":["mobile","phone","app"],"lucide":["Smartphone"],"nodes":[["rect",{"x":"6","y":"2.5","width":"12","height":"19","rx":"3"},1,"sky"],["path",{"d":"M11 18.5h2"}]]},{"name":"smile","category":"people","tags":["happy","mood","feedback"],"lucide":["Smile"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"sun"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"sun2"],["path",{"d":"M8.5 14a4.5 4.5 0 0 0 7 0"}],["path",{"d":"M9 9.5h.01"}],["path",{"d":"M15 9.5h.01"}]]},{"name":"sparkle","category":"brand","tags":["star","new","featured","shine"],"nodes":[["path",{"d":"M12 3C12 8.22 15.57 12 20.5 12C15.57 12 12 15.78 12 21C12 15.78 8.43 12 3.5 12C8.43 12 12 8.22 12 3Z"},1,"flare"],["path",{"d":"M9.3 6.51C9.3 7.81 9.97 8.6 11.06 8.6C9.97 8.6 9.3 9.39 9.3 10.69C9.3 9.39 8.63 8.6 7.54 8.6C8.63 8.6 9.3 7.81 9.3 6.51Z"},3,"white"]]},{"name":"sparkles","category":"brand","tags":["ai","magic","new","featured"],"lucide":["Sparkles"],"nodes":[["path",{"d":"M10 6C10 10.35 12.94 13.5 17 13.5C12.94 13.5 10 16.65 10 21C10 16.65 7.06 13.5 3 13.5C7.06 13.5 10 10.35 10 6Z"},1,"sun"],["path",{"d":"M10 6c.5 3.9 2.8 6.4 6.8 7.2-4 .8-6.3 3.3-6.8 7.2Z"},3,"sun2"],["path",{"d":"M18.5 2.5C18.5 4.36 19.56 5.5 21.3 5.5C19.56 5.5 18.5 6.64 18.5 8.5C18.5 6.64 17.44 5.5 15.7 5.5C17.44 5.5 18.5 4.36 18.5 2.5Z"},1,"flare"]]},{"name":"sport","category":"category","tags":["ball","basketball","กีฬา"],"aliases":["basketball"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"flare"],["path",{"d":"M3 12h18"}],["path",{"d":"M12 3v18"}],["path",{"d":"M6.2 5.2a9.5 9.5 0 0 1 0 13.6"}],["path",{"d":"M17.8 5.2a9.5 9.5 0 0 0 0 13.6"}]]},{"name":"square","category":"interface","tags":["shape","checkbox"],"lucide":["Square"],"nodes":[["rect",{"x":"3.5","y":"3.5","width":"17","height":"17","rx":"4"},1,"ice"]]},{"name":"star","category":"interface","tags":["rating","favorite","featured"],"lucide":["Star"],"nodes":[["path",{"d":"M12 3.1l2.7 5.78 6.33.78-4.66 4.36 1.21 6.27L12 17.2l-5.58 3.09 1.21-6.27-4.66-4.36 6.33-.78Z"},1,"sun"],["path",{"d":"M12 3.1l2.7 5.78 6.33.78-4.66 4.36 1.21 6.27L12 17.2Z"},3,"sun2"]]},{"name":"stethoscope","category":"education","tags":["medicine","doctor","health"],"lucide":["Stethoscope"],"nodes":[["path",{"d":"M6 3.5h-.5A1.5 1.5 0 0 0 4 5v4a5 5 0 0 0 10 0V5a1.5 1.5 0 0 0-1.5-1.5H12"}],["path",{"d":"M9 14v1.5a5 5 0 0 0 10 0v-2"}],["circle",{"cx":"19","cy":"11","r":"2.5"},1,"sky"]]},{"name":"strikethrough","category":"editing","tags":["text","format"],"lucide":["Strikethrough"],"nodes":[["path",{"d":"M4.5 12h15"}],["path",{"d":"M16 6.5c-.6-1.5-2.2-2.5-4.3-2.5C9.2 4 7.5 5.4 7.5 7.3c0 1.2.6 2 1.6 2.7"}],["path",{"d":"M15.5 14c.7.6 1 1.4 1 2.4 0 2.1-2 3.6-4.6 3.6-2.3 0-4-1-4.6-2.6"}]]},{"name":"sun","category":"nature","tags":["light mode","day","weather"],"lucide":["Sun"],"nodes":[["circle",{"cx":"12","cy":"12","r":"4"},1,"sun"],["path",{"d":"M12 2.5V4"}],["path",{"d":"M12 20v1.5"}],["path",{"d":"M2.5 12H4"}],["path",{"d":"M20 12h1.5"}],["path",{"d":"m5.3 5.3 1 1"}],["path",{"d":"m17.7 17.7 1 1"}],["path",{"d":"m5.3 18.7 1-1"}],["path",{"d":"m17.7 6.3 1-1"}]]},{"name":"sun-moon","category":"nature","tags":["theme","appearance","auto"],"lucide":["SunMoon"],"nodes":[["path",{"d":"M12 5a7 7 0 0 1 0 14 9 9 0 0 0 0-14Z"},1,"lilac"],["path",{"d":"M12 7.5a4.5 4.5 0 0 0 0 9"},1,"sun"],["path",{"d":"M3 12h1.5"}],["path",{"d":"m5.6 5.6 1.1 1.1"}],["path",{"d":"m5.6 18.4 1.1-1.1"}]]},{"name":"tag","category":"interface","tags":["label","category","price"],"lucide":["Tag"],"nodes":[["path",{"d":"M3.5 5.5a2 2 0 0 1 2-2h6.2a2 2 0 0 1 1.4.6l7.8 7.8a2 2 0 0 1 0 2.8l-6.2 6.2a2 2 0 0 1-2.8 0L4.1 13.1a2 2 0 0 1-.6-1.4Z"},1,"mint"],["circle",{"cx":"8","cy":"8","r":"1.5"},1,"white"]]},{"name":"target","category":"education","tags":["goal","aim","focus"],"lucide":["Target"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"rose"],["circle",{"cx":"12","cy":"12","r":"5"},1,"white"],["circle",{"cx":"12","cy":"12","r":"1"},1,"rose"]]},{"name":"ticket","category":"objects","tags":["pass","admission","entry"],"lucide":["Ticket"],"nodes":[["path",{"d":"M3 7a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 7v3a2 2 0 0 0 0 4v3a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17v-3a2 2 0 0 0 0-4Z"},1,"rose"],["path",{"d":"M14.5 7.5v1.5"}],["path",{"d":"M14.5 11.25v1.5"}],["path",{"d":"M14.5 15v1.5"}]]},{"name":"ticket-check","category":"objects","tags":["registered","confirmed","booked"],"lucide":["TicketCheck"],"nodes":[["path",{"d":"M3 7a2.5 2.5 0 0 1 2.5-2.5h13A2.5 2.5 0 0 1 21 7v3a2 2 0 0 0 0 4v3a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17v-3a2 2 0 0 0 0-4Z"},1,"mint"],["path",{"d":"m9 12 2 2 4-4"}]]},{"name":"timer","category":"time","tags":["stopwatch","countdown"],"lucide":["Timer"],"nodes":[["circle",{"cx":"12","cy":"13.5","r":"7.5"},1,"sky"],["path",{"d":"M12 6a7.5 7.5 0 0 1 0 15Z"},3,"sky2"],["path",{"d":"M10 2.5h4"}],["path",{"d":"M12 2.5V6"}],["path",{"d":"m12 13.5 3-3"}],["path",{"d":"m19 6.5-1.3 1.3"}]]},{"name":"trash","category":"interface","tags":["delete","remove","bin"],"lucide":["Trash2","Trash"],"nodes":[["path",{"d":"M4 6.5h16"}],["path",{"d":"M9.5 6.5V5a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1.5"}],["path",{"d":"m6 6.5.9 12.2A2.5 2.5 0 0 0 9.4 21h5.2a2.5 2.5 0 0 0 2.5-2.3L18 6.5"},1,"ice"],["path",{"d":"M12 6.5h6l-.9 12.2a2.5 2.5 0 0 1-2.5 2.3H12Z"},3,"ice2"],["path",{"d":"M10 10.5v6"}],["path",{"d":"M14 10.5v6"}]]},{"name":"tree","category":"nature","tags":["forest","outdoor","environment"],"lucide":["TreePine","Trees"],"nodes":[["path",{"d":"m12 3-5.5 7h3L5 16h14l-4.5-6h3Z"},1,"mint"],["path",{"d":"M12 3l5.5 7h-3l4.5 6h-7Z"},3,"mint2"],["path",{"d":"M12 16v5"}]]},{"name":"trending-down","category":"charts","tags":["decrease","drop"],"lucide":["TrendingDown"],"nodes":[["path",{"d":"m3 7 6 6 4-4 8 8"}],["path",{"d":"M15 17h6v-6"}]]},{"name":"trending-up","category":"charts","tags":["growth","increase"],"lucide":["TrendingUp"],"nodes":[["path",{"d":"m3 17 6-6 4 4 8-8"}],["path",{"d":"M15 7h6v6"}]]},{"name":"trophy","category":"category","tags":["winner","award","competition"],"aliases":["competition"],"lucide":["Trophy"],"nodes":[["path",{"d":"M7 4h10v5.5a5 5 0 0 1-10 0Z"},1,"sun"],["path",{"d":"M12 4h5v5.5a5 5 0 0 1-5 5Z"},3,"sun2"],["path",{"d":"M9.6 5.89C9.6 6.95 10.15 7.6 11.04 7.6C10.15 7.6 9.6 8.25 9.6 9.31C9.6 8.25 9.05 7.6 8.16 7.6C9.05 7.6 9.6 6.95 9.6 5.89Z"},3,"white"],["path",{"d":"M7 6.5H4.5V8a3.5 3.5 0 0 0 3 3.46"}],["path",{"d":"M17 6.5h2.5V8a3.5 3.5 0 0 1-3 3.46"}],["path",{"d":"M12 14.5V18"}],["path",{"d":"M8.5 20.5a2.5 2.5 0 0 1 2.5-2.5h2a2.5 2.5 0 0 1 2.5 2.5Z"},1,"sea"]]},{"name":"type","category":"editing","tags":["text","font","typography"],"lucide":["Type"],"nodes":[["path",{"d":"M5 7.5V5h14v2.5"}],["path",{"d":"M12 5v14"}],["path",{"d":"M9 19h6"}]]},{"name":"undo","category":"arrows","tags":["back","revert"],"lucide":["Undo2"],"nodes":[["path",{"d":"M9 14 4 9l5-5"}],["path",{"d":"M4 9h10.5a5.5 5.5 0 0 1 0 11H11"}]]},{"name":"university","category":"category","tags":["landmark","campus","college","มหาวิทยาลัย"],"aliases":["landmark"],"lucide":["Landmark"],"nodes":[["path",{"d":"M3 9 12 3.5 21 9Z"},1,"sun"],["path",{"d":"M5 9h14v8.5H5Z"},3,"ice"],["path",{"d":"M6 9v8.5"}],["path",{"d":"M10 9v8.5"}],["path",{"d":"M14 9v8.5"}],["path",{"d":"M18 9v8.5"}],["path",{"d":"M4 17.5h16"}],["path",{"d":"M3 20.5h18"}]]},{"name":"unlock","category":"interface","tags":["open","public"],"lucide":["Unlock","LockOpen"],"nodes":[["rect",{"x":"4.5","y":"10","width":"15","height":"11","rx":"3.5"},1,"sun"],["path",{"d":"M12 10h4a3.5 3.5 0 0 1 3.5 3.5v4A3.5 3.5 0 0 1 16 21h-4Z"},3,"sun2"],["path",{"d":"M8 10V7a4 4 0 0 1 7.8-1.2"}],["path",{"d":"M12 14.5v2"}]]},{"name":"upload","category":"interface","tags":["import","attach"],"lucide":["Upload"],"nodes":[["path",{"d":"M12 15V4"}],["path",{"d":"m7.5 8.5 4.5-4.5 4.5 4.5"}],["path",{"d":"M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"}]]},{"name":"user","category":"people","tags":["person","account","profile"],"lucide":["User","UserRound","CircleUser"],"nodes":[["circle",{"cx":"12","cy":"7.5","r":"4"},1,"sun"],["path",{"d":"M5 20.5v-.5a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v.5"},1,"sky"]]},{"name":"user-check","category":"people","tags":["approved","member","verified user"],"lucide":["UserCheck"],"nodes":[["circle",{"cx":"10","cy":"7.5","r":"4"},1,"sun"],["path",{"d":"M3 20.5v-.5a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v.5"},1,"sky"],["path",{"d":"m16 10 2 2 3.5-3.5"}]]},{"name":"user-plus","category":"people","tags":["invite","add member","sign up"],"lucide":["UserPlus"],"nodes":[["circle",{"cx":"10","cy":"7.5","r":"4"},1,"sun"],["path",{"d":"M3 20.5v-.5a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v.5"},1,"sky"],["path",{"d":"M19 7.5v5"}],["path",{"d":"M16.5 10h5"}]]},{"name":"user-x","category":"people","tags":["remove member","block"],"lucide":["UserX"],"nodes":[["circle",{"cx":"10","cy":"7.5","r":"4"},1,"sun"],["path",{"d":"M3 20.5v-.5a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v.5"},1,"sky"],["path",{"d":"m16.5 7.5 4 4"}],["path",{"d":"m20.5 7.5-4 4"}]]},{"name":"users","category":"people","tags":["group","team","community"],"lucide":["Users","UsersRound"],"nodes":[["path",{"d":"M18.2 14.3a5.5 5.5 0 0 1 3.3 5.2v.5h-6v-.5a5.5 5.5 0 0 0-1.4-3.7Z"},3,"lilac"],["path",{"d":"M15.5 4.6a3.5 3.5 0 0 1 0 6.8Z"},3,"lilac"],["circle",{"cx":"9","cy":"8","r":"3.5"},1,"sun"],["path",{"d":"M2.5 20v-.5A5.5 5.5 0 0 1 8 14h2a5.5 5.5 0 0 1 5.5 5.5v.5"},1,"sky"],["path",{"d":"M15.5 4.6a3.5 3.5 0 0 1 0 6.8"}],["path",{"d":"M18.2 14.3a5.5 5.5 0 0 1 3.3 5.2v.5"}]]},{"name":"utensils","category":"objects","tags":["food","meal","restaurant"],"lucide":["Utensils","UtensilsCrossed"],"nodes":[["path",{"d":"M5 3v6a2.5 2.5 0 0 0 5 0V3"}],["path",{"d":"M7.5 3v18"}],["path",{"d":"M18 21V3c-2.5 1-4 3.5-4 7v3h4"}]]},{"name":"video","category":"media","tags":["camera","record","live","online"],"lucide":["Video"],"nodes":[["rect",{"x":"2.5","y":"6","width":"13","height":"12","rx":"3"},1,"rose"],["path",{"d":"m15.5 10.5 5-3v9l-5-3"},1,"rose2"]]},{"name":"volume","category":"media","tags":["sound","speaker","audio"],"lucide":["Volume2"],"nodes":[["path",{"d":"M4 9.5A1.5 1.5 0 0 1 5.5 8H8l4.5-4v16L8 16H5.5A1.5 1.5 0 0 1 4 14.5Z"},1,"sky"],["path",{"d":"M16 9a4 4 0 0 1 0 6"}],["path",{"d":"M18.8 6.2a8 8 0 0 1 0 11.6"}]]},{"name":"volunteer","category":"category","tags":["heart","hand","charity","จิตอาสา"],"aliases":["hand-heart"],"lucide":["HeartHandshake","HandHeart"],"nodes":[["path",{"d":"M12 12.4 8.2 8.3a2.4 2.4 0 1 1 3.8-2.9 2.4 2.4 0 1 1 3.8 2.9Z"},1,"rose"],["path",{"d":"M12 5.4a2.4 2.4 0 1 1 3.8 2.9L12 12.4Z"},3,"rose2"],["path",{"d":"M2.5 14.5h2.2a3 3 0 0 1 1.7.5l1.6 1h4a1.5 1.5 0 0 1 1.4 2.4l4.4-2.4a1.6 1.6 0 0 1 1.9 2.5l-3.5 2.6a3 3 0 0 1-1.8.6H8.5L4.7 20H2.5Z"},3,"cream"],["path",{"d":"M2.5 14.5h2.2a3 3 0 0 1 1.7.5l1.6 1h4a1.5 1.5 0 0 1 0 3H9"}],["path",{"d":"M13.4 18.4l4.4-2.4a1.6 1.6 0 0 1 1.9 2.5l-3.5 2.6a3 3 0 0 1-1.8.6H8.5L4.7 20H2.5"}]]},{"name":"wallet","category":"objects","tags":["money","payment","fee"],"lucide":["Wallet"],"nodes":[["rect",{"x":"3","y":"5","width":"18","height":"15","rx":"3.5"},1,"rose"],["path",{"d":"M21 10.5h-4.5a2 2 0 0 0 0 4H21"},1,"rose2"],["path",{"d":"M16.5 12.5h.01"}]]},{"name":"waves","category":"nature","tags":["water","sea","swim"],"lucide":["Waves"],"nodes":[["path",{"d":"M2.5 7c1.6 0 2.4-1.5 4.7-1.5S10.3 7 12 7s2.4-1.5 4.7-1.5S19.8 7 21.5 7"}],["path",{"d":"M2.5 12c1.6 0 2.4-1.5 4.7-1.5S10.3 12 12 12s2.4-1.5 4.7-1.5S19.8 12 21.5 12"}],["path",{"d":"M2.5 17c1.6 0 2.4-1.5 4.7-1.5S10.3 17 12 17s2.4-1.5 4.7-1.5S19.8 17 21.5 17"}]]},{"name":"wifi","category":"status","tags":["online","connection","internet"],"lucide":["Wifi"],"nodes":[["path",{"d":"M2.5 8.8a14 14 0 0 1 19 0"}],["path",{"d":"M5.5 12.3a9.5 9.5 0 0 1 13 0"}],["path",{"d":"M8.6 15.7a5 5 0 0 1 6.8 0"}],["path",{"d":"M12 19.5h.01"}]]},{"name":"wifi-off","category":"status","tags":["offline","no connection"],"lucide":["WifiOff"],"nodes":[["path",{"d":"M2.5 8.8A14 14 0 0 1 6 6.5"}],["path",{"d":"M10.5 5.1a14 14 0 0 1 11 3.7"}],["path",{"d":"M5.5 12.3a9.5 9.5 0 0 1 4-2.3"}],["path",{"d":"M16 11a9.5 9.5 0 0 1 2.5 1.3"}],["path",{"d":"M8.6 15.7a5 5 0 0 1 5.4-1"}],["path",{"d":"M12 19.5h.01"}],["path",{"d":"m3 3 18 18"}]]},{"name":"wind","category":"nature","tags":["air","weather"],"lucide":["Wind"],"nodes":[["path",{"d":"M3 8.5h11a2.5 2.5 0 1 0-2.5-2.5"}],["path",{"d":"M3 12.5h15.5a2.5 2.5 0 1 1-2.5 2.5"}],["path",{"d":"M3 16.5h7"}]]},{"name":"workshop","category":"category","tags":["presentation","class","seminar","เวิร์กช็อป"],"aliases":["presentation"],"lucide":["Presentation"],"nodes":[["rect",{"x":"3","y":"3.5","width":"18","height":"12","rx":"3"},1,"ice"],["path",{"d":"M3 6.5A3 3 0 0 1 6 3.5h12a3 3 0 0 1 3 3v.5H3Z"},3,"sky"],["path",{"d":"M12 15.5V18"}],["path",{"d":"M8 21l4-3 4 3"}],["path",{"d":"m7.5 11.5 2.8-2.8 2.4 2 3.8-3.7"}]]},{"name":"wrench","category":"objects","tags":["tools","fix","workshop"],"lucide":["Wrench"],"nodes":[["path",{"d":"M20.48 5.78 17.48 8.78A1.6 1.6 0 0 1 15.22 6.52L18.22 3.52A5 5 0 0 0 11.43 10.03L5.54 15.92A1.8 1.8 0 0 0 8.08 18.46L13.97 12.57A5 5 0 0 0 20.48 5.78Z"},1,"ice"]]},{"name":"x","category":"interface","tags":["close","cancel","remove"],"aliases":["close"],"lucide":["X"],"nodes":[["path",{"d":"M18 6 6 18"}],["path",{"d":"m6 6 12 12"}]]},{"name":"x-circle","category":"status","tags":["error","cancel","failed"],"lucide":["XCircle","CircleX"],"nodes":[["circle",{"cx":"12","cy":"12","r":"9"},1,"rose"],["path",{"d":"M12 3a9 9 0 0 1 0 18Z"},3,"rose2"],["path",{"d":"m15 9-6 6"}],["path",{"d":"m9 9 6 6"}]]},{"name":"zap","category":"nature","tags":["fast","energy","quick"],"lucide":["Zap"],"nodes":[["path",{"d":"M13 2.5 4.5 13.5H12l-1 8 8.5-11H12Z"},1,"sun"]]},{"name":"zoom-in","category":"interface","tags":["magnify","enlarge"],"lucide":["ZoomIn"],"nodes":[["circle",{"cx":"10.5","cy":"10.5","r":"6.5"},1,"ice"],["path",{"d":"m20 20-4.9-4.9"}],["path",{"d":"M10.5 8v5"}],["path",{"d":"M8 10.5h5"}]]},{"name":"zoom-out","category":"interface","tags":["shrink"],"lucide":["ZoomOut"],"nodes":[["circle",{"cx":"10.5","cy":"10.5","r":"6.5"},1,"ice"],["path",{"d":"m20 20-4.9-4.9"}],["path",{"d":"M8 10.5h5"}]]}]};
+const CATS = [["brand","DekPort"],["category","Categories"],["interface","Interface"],["arrows","Arrows"],["status","Status"],["time","Time"],["communication","Messages"],["people","People"],["places","Places"],["files","Files"],["media","Media"],["editing","Editing"],["education","Learning"],["devices","Devices"],["charts","Charts"],["nature","Nature"],["objects","Objects"]];
+const PAL = DATA.palette;
+const byName = new Map(DATA.icons.map((i) => [i.name, i]));
+const pascal = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+const S = { q: '', variant: 'color', stroke: '2', size: '32', tone: 'ink', theme: 'light', sel: 'dekport' };
+try { Object.assign(S, JSON.parse(localStorage.getItem('dk-icons-preview-v3') || '{}'), { q: '' }) } catch (e) {}
+if (!byName.has(S.sel)) S.sel = 'dekport';
+const save = () => { try { localStorage.setItem('dk-icons-preview-v3', JSON.stringify(S)) } catch (e) {} };
+
+// the same expand function the package uses
+function dkExpand(nodes, variant) {
+  var out = [];
+  for (var i = 0; i < nodes.length; i++) {
+    var n = nodes[i], tag = n[0], a = n[1], layer = n[2] || 0, key = n[3];
+    if (variant === 'line' || !variant) { if (layer <= 1 || layer === 5) out.push([tag, a, 's']); continue; }
+    if (variant === 'duo') {
+      if (layer === 0 || layer === 5) out.push([tag, a, 's']);
+      else if (layer === 1) out.push([tag, a, 'st']);
+      else if (layer === 2) out.push([tag, a, 't']);
+      continue;
+    }
+    if (layer === 0) out.push([tag, a, 's']);
+    else if (layer === 1) {
+      out.push([tag, a, 'f', key]);
+      while (i + 1 < nodes.length && nodes[i + 1][2] === 3) { i++; out.push([nodes[i][0], nodes[i][1], 'f', nodes[i][3]]); }
+      out.push([tag, a, 's']);
+    } else if (layer === 5) continue;
+    else if (layer === 4) out.push([tag, a, 'sf', key]);
+    else out.push([tag, a, 'f', key]);
+  }
+  return out;
+}
+
+function paint(p, k) {
+  if (p === 'st') return 'fill:var(--dki-duo,currentColor);fill-opacity:var(--dki-duo-opacity,.2)';
+  if (p === 't') return 'fill:var(--dki-duo,currentColor);fill-opacity:var(--dki-duo-opacity,.2);stroke:none';
+  if (p === 'f') return 'fill:var(--dki-' + k + ',' + PAL[k] + ');stroke:none';
+  if (p === 'sf') return 'fill:var(--dki-' + k + ',' + PAL[k] + ')';
+  return '';
+}
+function inner(icon, variant, sep) {
+  return dkExpand(icon.nodes, variant).map(function (n) {
+    let s = (sep || '') + '<' + n[0];
+    for (const k in n[1]) s += ' ' + k + '="' + n[1][k] + '"';
+    const st = paint(n[2], n[3]);
+    return s + (st ? ' style="' + st + '"' : '') + '/>';
+  }).join('');
+}
+const OUTLINE = 'stroke:var(--dki-outline,' + PAL.outline + ')';
+function svg(name, variant, size, stroke) {
+  const icon = byName.get(name);
+  if (!icon) return '';
+  variant = variant || 'line';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (size || 24) + '" height="' + (size || 24) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (stroke || 2) + '" stroke-linecap="round" stroke-linejoin="round"' + (variant === 'color' ? ' style="' + OUTLINE + '"' : '') + ' aria-hidden="true" focusable="false">' + inner(icon, variant) + '</svg>';
+}
+function exportSvg(name, variant) {
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"' + (variant === 'color' ? ' style="' + OUTLINE + '"' : '') + '>' + inner(byName.get(name), variant, '\n  ') + '\n</svg>';
+}
+function jsx(name, variant) {
+  const C = pascal(name);
+  return variant === 'line' ? '<' + C + ' />' : '<' + C + ' variant="' + variant + '" />';
+}
+function hydrate(root) {
+  (root || document).querySelectorAll('[data-icon]').forEach((el) => {
+    el.outerHTML = svg(el.dataset.icon, el.dataset.variant, el.dataset.size);
+  });
+}
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme() {
+  document.documentElement.setAttribute('data-page-theme', S.theme);
+  const dark = S.theme === 'dark';
+  themeBtn.innerHTML = svg(dark ? 'sun' : 'moon', 'line', 18);
+  themeBtn.setAttribute('aria-label', dark ? 'Switch to white theme' : 'Switch to dark theme');
+}
+themeBtn.addEventListener('click', () => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyTheme(); });
+
+function toneVars() {
+  const c = S.tone === 'blue' ? 'var(--blue)' : S.tone === 'brand' ? 'var(--navy)' : 'var(--strong)';
+  for (const el of [document.getElementById('gallery'), document.getElementById('detail')]) {
+    el.style.setProperty('--icon', c);
+    el.style.setProperty('--dki-duo', S.tone === 'brand' ? 'var(--sun)' : 'currentColor');
+    el.style.setProperty('--dki-duo-opacity', S.tone === 'brand' ? '1' : '.2');
+  }
+  document.getElementById('tone').hidden = S.variant === 'color';
+}
+
+function match(icon, q) {
+  if (!q) return true;
+  const hay = [icon.name, pascal(icon.name)].concat(icon.aliases || [], icon.tags || [], icon.lucide || []).join(' ').toLowerCase();
+  return q.toLowerCase().split(/\s+/).every((w) => hay.includes(w));
+}
+
+function renderGallery() {
+  const g = document.getElementById('gallery');
+  let html = '', shown = 0, idx = '';
+  for (const [cat, label] of CATS) {
+    const list = DATA.icons.filter((i) => i.category === cat && match(i, S.q));
+    idx += '<button type="button" data-cat="' + cat + '"' + (list.length ? '' : ' disabled') + '>' + label + '<sup>' + list.length + '</sup></button>';
+    if (!list.length) continue;
+    shown += list.length;
+    html += '<section class="group" id="cat-' + cat + '"><h3>' + label + ' <small>' + list.length + '</small></h3><div class="grid">' +
+      list.map((i) => '<button type="button" class="ic" data-name="' + i.name + '" aria-pressed="' + (i.name === S.sel) + '" title="' + i.name + '">' + svg(i.name, S.variant, S.size, S.stroke) + '<span>' + i.name + '</span></button>').join('') +
+      '</div></section>';
+  }
+  g.innerHTML = shown ? html : '<div class="empty">No icon matches "' + S.q.replace(/[<&"]/g, '') + '". Try a lucide name like MapPin, or a Thai word like ค่าย.</div>';
+  document.getElementById('index').innerHTML = idx;
+  document.getElementById('count').textContent = shown === DATA.icons.length ? DATA.icons.length + ' icons' : shown + ' of ' + DATA.icons.length;
+}
+
+function renderDetail() {
+  const i = byName.get(S.sel);
+  const C = pascal(i.name);
+  const used = [...new Set(i.nodes.filter((n) => n[3]).map((n) => n[3]))];
+  const rows = [
+    ['React', '<code>' + C + '</code>' + (i.aliases ? ' · ' + i.aliases.map((a) => '<code>' + pascal(a) + '</code>').join(' ') : '')],
+    i.lucide ? ['lucide', i.lucide.map((l) => '<code>' + l + '</code>').join(' ')] : null,
+    used.length ? ['Colours', used.map((k) => '<span class="dot" style="background:' + PAL[k] + '"></span>' + k).join(' ')] : null,
+    ['Tags', i.tags.join(', ')],
+  ].filter(Boolean);
+  document.getElementById('detail').innerHTML =
+    '<div class="big"><figure><figcaption>Color</figcaption>' + svg(i.name, 'color', 120, S.stroke) + '</figure>' +
+    '<figure class="bd"><figcaption>Duo</figcaption>' + svg(i.name, 'duo', 64, S.stroke) + '</figure>' +
+    '<figure><figcaption>Line</figcaption>' + svg(i.name, 'line', 64, S.stroke) + '</figure></div>' +
+    '<div class="dname">' + i.name + '</div>' +
+    '<dl class="kv">' + rows.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl>' +
+    '<div class="copyrow"><button type="button" data-copy="svg">' + svg('copy', 'line', 15) + 'SVG</button><button type="button" data-copy="jsx">' + svg('code', 'line', 15) + 'JSX</button><button type="button" data-copy="import">' + svg('download', 'line', 15) + 'Import</button></div>' +
+    '<pre id="snippet">import { ' + C + ' } from "@dekport/icons"\n\n' + jsx(i.name, S.variant).replace(/</g, '&lt;') + '</pre><div class="toast" id="toast"></div>';
+}
+
+function keyline() {
+  const u = 10, n = 24, pad = 2;
+  let lines = '';
+  for (let k = 0; k <= n; k++) {
+    const o = k === 0 || k === n ? .5 : .18;
+    lines += '<line x1="' + k * u + '" y1="0" x2="' + k * u + '" y2="' + n * u + '" stroke="currentColor" stroke-opacity="' + o + '" stroke-width="1"/>';
+    lines += '<line x1="0" y1="' + k * u + '" x2="' + n * u + '" y2="' + k * u + '" stroke="currentColor" stroke-opacity="' + o + '" stroke-width="1"/>';
+  }
+  document.getElementById('keyline').innerHTML =
+    '<svg viewBox="-12 -12 264 278" role="img" aria-label="Trophy icon in the color style on the 24 by 24 grid with a 2 pixel clear edge">' +
+    '<rect x="0" y="0" width="240" height="240" fill="var(--sheet)"/>' +
+    '<rect x="' + pad * u + '" y="' + pad * u + '" width="' + (n - 2 * pad) * u + '" height="' + (n - 2 * pad) * u + '" fill="var(--blue-tint)" stroke="var(--blue)" stroke-dasharray="4 4"/>' +
+    lines +
+    '<g transform="scale(10)" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="' + OUTLINE + '">' + inner(byName.get('trophy'), 'color') + '</g>' +
+    '<text x="0" y="258" font-size="11" fill="var(--muted)" font-family="var(--font-code)">24 × 24 · stroke 2 · clear edge 2</text></svg>';
+}
+
+function setSeg(id, key) {
+  const el = document.getElementById(id);
+  el.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S[key])));
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    S[key] = b.dataset.v;
+    el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    save(); toneVars(); renderGallery(); renderDetail();
+  });
+}
+
+function selectText(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+async function copy(text, msgEl, fallbackEl) {
+  try { await navigator.clipboard.writeText(text); msgEl.textContent = 'Copied to clipboard.'; return true; }
+  catch (e) {
+    if (fallbackEl) { fallbackEl.textContent = text; selectText(fallbackEl); }
+    msgEl.textContent = 'Clipboard is blocked here. The text is selected: press Ctrl+C.';
+    return false;
+  }
+}
+
+document.querySelectorAll('[data-install]').forEach((b) => b.addEventListener('click', () => {
+  copy('npm i @dekport/icons', b.nextElementSibling, null).then((ok) => { if (!ok) selectText(b); });
+}));
+document.getElementById('index').addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-cat]');
+  if (!b || b.disabled) return;
+  const sec = document.getElementById('cat-' + b.dataset.cat);
+  if (sec) sec.scrollIntoView({ block: 'start' });
+});
+document.getElementById('gallery').addEventListener('click', (e) => {
+  const b = e.target.closest('.ic');
+  if (!b) return;
+  document.querySelectorAll('.ic[aria-pressed="true"]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', 'true');
+  S.sel = b.dataset.name; save(); renderDetail();
+  if (matchMedia('(max-width: 1000px)').matches) document.getElementById('detail').scrollIntoView({ block: 'start' });
+});
+document.getElementById('detail').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const kind = b.dataset.copy;
+  copy(kind === 'svg' ? exportSvg(S.sel, S.variant) : kind === 'jsx' ? jsx(S.sel, S.variant) : 'import { ' + pascal(S.sel) + ' } from "@dekport/icons"', document.getElementById('toast'), document.getElementById('snippet'));
+});
+const q = document.getElementById('q');
+q.addEventListener('input', () => { S.q = q.value.trim(); renderGallery(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && document.activeElement !== q)) { e.preventDefault(); q.focus(); q.select(); }
+});
+
+// nav hides while scrolling down, comes back on the way up
+const nav = document.getElementById('nav');
+let lastY = scrollY;
+addEventListener('scroll', () => {
+  const y = scrollY;
+  if (y > 240 && y > lastY + 4) nav.classList.add('hide');
+  else if (y < lastY - 4 || y <= 240) nav.classList.remove('hide');
+  lastY = y;
+}, { passive: true });
+
+// blur-to-focus reveals
+const reveals = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach((el) => io.observe(el));
+} else reveals.forEach((el) => el.classList.add('in'));
+
+applyTheme();
+hydrate();
+setSeg('variant', 'variant'); setSeg('stroke', 'stroke'); setSeg('size', 'size'); setSeg('tone', 'tone');
+toneVars(); renderGallery(); renderDetail(); keyline();
+</script>
+</body>
+</html>
