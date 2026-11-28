@@ -1,6 +1,6 @@
 {
   "name": "@dekport/icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DekPort's own SVG icon set: 229 rounded icons in three styles (color, duo, line) as SVG files, a sprite and React components, with drop-in lucide-react names.",
   "license": "MIT",
   "author": "DekPort (https://dekport.com)",
@@ -56,6 +56,7 @@
   "scripts": {
     "build": "node scripts/build.mjs && node scripts/preview.mjs",
     "check": "node scripts/build.mjs --check",
+    "assets": "node scripts/readme-assets.mjs",
     "test": "node scripts/build.mjs && node scripts/preview.mjs && node scripts/test.mjs",
     "prepare": "node scripts/build.mjs",
     "prepublishOnly": "npm test"
